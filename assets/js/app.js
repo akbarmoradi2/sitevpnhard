@@ -14,7 +14,7 @@
   };
   const languageFlags = {
     en: '<svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="6" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3" d="M12 0v16M0 8h24"/></svg>',
-    fa: `<img src="${base}assets/img/flags/iran-lion-sun.svg" alt="">`
+    fa: `<img src="${base}assets/images/iran-lion-sun-flag.svg" alt="">`
   };
 
   const translations = {
@@ -102,6 +102,11 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
     localStorage.setItem('hardvpn-language', lang);
+    const heroLogo = $('.hero-logo-mobile');
+    if (heroLogo) {
+      heroLogo.hidden = lang !== 'fa';
+      if (lang === 'fa' && !heroLogo.hasAttribute('src')) heroLogo.src = `${base}${heroLogo.dataset.src}`;
+    }
     $$('.language-control').forEach(control => {
       const trigger = $('.language-trigger', control);
       const selectedName = $('.language-name', control);
@@ -209,6 +214,11 @@
     control.classList.add('is-open');
     trigger.setAttribute('aria-expanded', 'true');
     menu.setAttribute('aria-hidden', 'false');
+    const deferredIranFlag = $('.language-option[data-language="fa"] img[data-src]', control);
+    if (deferredIranFlag) {
+      deferredIranFlag.src = deferredIranFlag.dataset.src;
+      deferredIranFlag.removeAttribute('data-src');
+    }
     if (focusSelected) ($('.language-option[aria-selected="true"]', control) || $('.language-option', control))?.focus();
   }
   function wireInteractions() {

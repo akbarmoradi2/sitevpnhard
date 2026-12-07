@@ -4,3 +4,7 @@
 - `windows.svg` and `macos.svg`: original vector illustrations created for this project, using familiar four-color window and two-tone smiling-face cues rather than copying platform logos. They are lightweight and locally stored.
 
 No third-party Finder image, unclear-license artwork, external image URL, CDN, or runtime image service is used. The illustrations do not imply endorsement.
+
+## Source status for the requested authentic platform artwork
+
+Google Play and App Store originals are available from the CC0 Iconify logo set. That set has no authentic four-color Microsoft Windows mark or macOS Finder smiling-face asset. The current Windows and Finder-like drawings are original project illustrations, not official artwork. They have not been represented as official logos and need replacement only after an authorized source is identified.

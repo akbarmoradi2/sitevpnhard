@@ -27,7 +27,7 @@ The website does not process payments, create accounts, or provision servers. Si
 
 ## Local typography and brand asset
 
-English uses a locally hosted Inter variable WOFF2; Persian uses Vazirmatn variable WOFF2. Both support variable weights 100–900 and are served from `assets/fonts/`, with their SIL Open Font License 1.1 texts included beside the font files and in `production/assets/fonts/`. The supplied standalone HardVpn H emblem is preserved as `assets/images/hardvpn-mark.svg` and used consistently in the header, footer, and favicon. Platform art and the Persian Lion and Sun flag are local SVGs; no image requests go to an external service.
+English uses a locally hosted Inter variable WOFF2; Persian uses Vazirmatn variable WOFF2. Both support variable weights 100–900 and are served from `assets/fonts/`, with their SIL Open Font License 1.1 texts included beside the font files and in `production/assets/fonts/`. The supplied standalone HardVpn H emblem remains in the header, footer, and favicon. The supplied full logo is preserved at `assets/images/hardvpn-original-logo.svg`; its detailed raster artwork is embedded as high-quality WebP inside an SVG wrapper (not falsely described as path-vectorized) and is loaded only for the Persian mobile hero. The exact owner-supplied Lion and Sun flag SVG is `assets/images/iran-lion-sun-flag.svg`. Platform artwork and fonts are local; there are no external image services or runtime dependencies. Google Play and App Store artwork come from the CC0 Iconify logo set. The current Windows and Finder-like images remain original project artwork, not official marks; their replacement is blocked pending authorized official SVGs.
 
 ## Production files / cPanel
 
