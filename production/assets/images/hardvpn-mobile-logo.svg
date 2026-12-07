@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+  <title id="title">HardVPN</title>
+  <desc id="desc">HardVPN neon blue shield logo with a stylized H, mountain peak and connected globe.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="120" y1="0" x2="880" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#03194C"/>
+      <stop offset=".48" stop-color="#020B25"/>
+      <stop offset="1" stop-color="#000719"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="300" y1="70" x2="720" y2="660" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#04E9FF"/>
+      <stop offset=".42" stop-color="#087BFF"/>
+      <stop offset="1" stop-color="#063BCE"/>
+    </linearGradient>
+    <linearGradient id="mountain" x1="500" y1="145" x2="500" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55DFFF"/>
+      <stop offset=".45" stop-color="#087BFF"/>
+      <stop offset="1" stop-color="#071E75"/>
+    </linearGradient>
+    <linearGradient id="white" x1="280" y1="190" x2="700" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".72" stop-color="#E5EEFF"/>
+      <stop offset="1" stop-color="#A9C9FF"/>
+    </linearGradient>
+    <linearGradient id="swoosh" x1="220" y1="570" x2="880" y2="350" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#064BFF"/>
+      <stop offset=".48" stop-color="#078BFF"/>
+      <stop offset="1" stop-color="#00E8F5"/>
+    </linearGradient>
+    <linearGradient id="word" x1="180" y1="690" x2="820" y2="790" gradientUnits="userSpaceOnUse">
+      <stop offset=".48" stop-color="#F7FAFF"/>
+      <stop offset=".49" stop-color="#087BFF"/>
+      <stop offset="1" stop-color="#00D9F0"/>
+    </linearGradient>
+    <radialGradient id="globe" cx="50%" cy="5%" r="85%">
+      <stop stop-color="#087BFF" stop-opacity=".85"/>
+      <stop offset=".45" stop-color="#0342B5" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#00102F" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blueGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="roundClip"><rect x="4" y="4" width="992" height="992" rx="190"/></clipPath>
+    <clipPath id="globeClip"><path d="M45 930 Q500 730 955 930 L955 1000H45Z"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#roundClip)">
+    <rect width="1000" height="1000" fill="#00040E"/>
+    <rect x="7" y="7" width="986" height="986" rx="186" fill="url(#bg)"/>
+    <rect x="8" y="8" width="984" height="984" rx="185" fill="none" stroke="#0758FF" stroke-width="4" opacity=".8" filter="url(#softGlow)"/>
+
+    <!-- Shield silhouette -->
+    <path d="M500 55 L840 170 Q852 175 853 190 Q875 470 790 600 Q700 735 500 800 Q300 735 210 600 Q125 470 147 190 Q148 175 160 170Z"
+          fill="#031344" stroke="url(#shield)" stroke-width="24" stroke-linejoin="round" filter="url(#blueGlow)"/>
+    <path d="M500 82 L825 190 Q840 196 839 215 Q850 450 770 580 Q690 700 500 765 Q310 700 230 580 Q150 450 161 215 Q160 196 175 190Z"
+          fill="none" stroke="#075BFF" stroke-width="3" opacity=".55"/>
+
+    <!-- Mountain / summit -->
+    <path d="M365 300 L438 213 L466 235 L500 148 L552 215 L567 236 L588 224 L650 302 L612 322 L568 285 L550 302 L500 226 L452 304 L430 280Z"
+          fill="url(#mountain)" filter="url(#softGlow)"/>
+    <path d="M500 148 L500 226 L452 304 L430 280 L466 235Z" fill="#35CFFF" opacity=".45"/>
+
+    <!-- Stylized H mark -->
+    <path d="M250 535 V305 Q250 272 277 253 L355 205 Q372 195 372 216 V405
+             Q430 378 500 360 Q570 342 628 338 V216 Q628 195 645 205
+             L723 253 Q750 272 750 305 V565 Q750 633 690 662
+             Q660 676 628 678 V474 H372 V678 Q340 676 310 662
+             Q250 633 250 565Z"
+          fill="url(#white)"/>
+
+    <!-- Sweeping blue/cyan ribbon -->
+    <path d="M220 630
+             C300 505 420 425 555 385
+             C675 350 795 350 895 382
+             C770 365 650 393 545 442
+             C425 498 350 570 350 630Z"
+          fill="url(#swoosh)" filter="url(#blueGlow)"/>
+    <path d="M220 630 C320 485 470 405 625 376 C710 360 795 360 895 382"
+          fill="none" stroke="#38F5FF" stroke-width="3" opacity=".9" filter="url(#softGlow)"/>
+
+    <!-- HardVPN wordmark -->
+    <text x="500" y="790" text-anchor="middle"
+          font-family="Arial, Helvetica, sans-serif" font-size="128"
+          font-style="italic" font-weight="900" letter-spacing="-8"
+          fill="url(#word)">HardVPN</text>
+
+    <!-- Glowing horizon -->
+    <path d="M55 922 Q500 750 945 922" fill="none" stroke="#00DFFF" stroke-width="5" filter="url(#blueGlow)"/>
+    <path d="M55 922 Q500 750 945 922" fill="none" stroke="#B5FFFF" stroke-width="2" opacity=".9"/>
+
+    <!-- Stylized connected globe -->
+    <g clip-path="url(#globeClip)">
+      <ellipse cx="500" cy="960" rx="480" ry="205" fill="url(#globe)"/>
+      <path d="M45 930 Q500 730 955 930" fill="none" stroke="#087BFF" stroke-width="2"/>
+      <path d="M80 1000 Q270 790 500 790 Q730 790 920 1000
+               M145 1000 Q300 830 500 825 Q700 830 855 1000
+               M250 1000 Q365 870 500 870 Q635 870 750 1000"
+            fill="none" stroke="#087BFF" stroke-width="1.5" opacity=".55"/>
+      <path d="M90 935 Q250 830 390 865 Q480 890 535 960
+               Q620 830 760 855 Q850 875 930 945
+               M170 1000 Q280 900 390 920 Q455 935 500 1000
+               M550 1000 Q650 875 760 900 Q820 915 875 970"
+            fill="none" stroke="#05CFFF" stroke-width="2" opacity=".6"/>
+      <g fill="#4DEBFF" filter="url(#softGlow)">
+        <circle cx="105" cy="920" r="3"/><circle cx="295" cy="865" r="3"/>
+        <circle cx="500" cy="790" r="4"/><circle cx="690" cy="855" r="3"/>
+        <circle cx="895" cy="920" r="3"/><circle cx="390" cy="925" r="2.5"/>
+        <circle cx="610" cy="920" r="2.5"/><circle cx="210" cy="970" r="2.5"/>
+        <circle cx="790" cy="970" r="2.5"/>
+      </g>
+      <g fill="none" stroke="#00DFFF" stroke-width="1.5" opacity=".8">
+        <path d="M105 920 Q200 820 295 865 L390 925"/>
+        <path d="M500 790 Q595 825 690 855 L895 920"/>
+        <path d="M210 970 Q350 850 500 790 Q650 850 790 970"/>
+      </g>
+    </g>
+  </g>
+</svg>

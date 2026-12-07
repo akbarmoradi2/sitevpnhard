@@ -7,7 +7,7 @@
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
   const platformArtwork = {
-    android: ['android.svg', 'Android robot icon'],
+    android: ['google-play.svg', 'Google Play icon for Android downloads'],
     windows: ['windows.svg', 'Four-color Windows icon'],
     ios: ['apple.svg', 'Apple logo'],
     macos: ['finder.svg', 'Finder-style macOS icon']
@@ -20,7 +20,7 @@
   const translations = {
     en: {
       navHome:'Home', navDownload:'Download', navSupport:'Support Us', navCommunity:'Community Network', languageLabel:'Language', signIn:'Sign In', signUp:'Sign Up',
-      heroEyebrow:'A community-powered freedom project', heroTitle:'Freedom to Connect.<br>Even in the Hardest Conditions.', heroTitleMobile:'Freedom to connect.', heroCopy:'A resilient, community-minded connection project built around a simple idea: an open internet should be within everyone’s reach.', heroCopyMobile:'A community-built VPN for a more open internet.', downloadNow:'Explore downloads', supportUs:'Support Us', heroNote:'Built for people. Sustained by community.', heroFootLeft:'Privacy-minded by design', heroFootCenter:'No borders. No barriers.', heroFootRight:'Made for a more open internet',
+      heroEyebrow:'A community-powered freedom project', heroTitle:'Freedom to Connect.', heroTitleMobile:'Freedom to Connect.', heroCopy:"A resilient, community-minded connection project built around a simple idea: an open internet should be within everyone's reach.", heroCopyMobile:"A resilient, community-minded connection project built around a simple idea: an open internet should be within everyone's reach.", downloadNow:'Explore downloads', supportUs:'Support Us', heroNote:'Built for people. Sustained by community.', heroFootLeft:'Privacy-minded by design', heroFootCenter:'No borders. No barriers.', heroFootRight:'Made for a more open internet',
       introKicker:'OUR PURPOSE', introTitle:'The internet belongs<br>to <em>everyone.</em>', introTitleMobile:'Open internet.<br>For everyone.', introCopy:'HardVpn is an independent community project exploring accessible ways to stay connected. We believe technology can help people reach information, communicate freely, and support one another.', introCopyMobile:'Independent by design. Built with community.', learnCommunity:'Discover the community network',
       downloadKicker:'GET CONNECTED', downloadTitle:'Find your way in.', downloadCopy:'Choose your platform to explore the current download information.', downloadCopyMobile:'Pick your device.', viewDetails:'View platform details', downloadPlaceholder:'Download destinations are being prepared. No unofficial links are provided.',
       supportKicker:'COMMUNITY SUPPORTED', supportTitle:'Keep HardVpn Alive.<br><em>Support Internet Freedom.</em>', supportTitleMobile:'Keep the internet open.', supportCopy:'HardVpn is built for the community, and it can only keep moving with the community behind it. Your support helps sustain independent work and a more open internet.', supportCopyMobile:'Help sustain independent work and a stronger community network.', directSupport:'DIRECT SUPPORT', paypalTitle:'Support with PayPal', paypalCopy:'Make a contribution through our official PayPal page when it is available.', donatePaypal:'Donate with PayPal', placeholderLink:'Payment link placeholder — no payment is processed here.', cryptoSupport:'CRYPTO CONTRIBUTION', cryptoTitle:'Support with crypto', cryptoCopy:'Wallet details will be published here after they are verified.', btcNetwork:'Bitcoin network', ethNetwork:'Ethereum network', copy:'Copy', walletPlaceholder:'Placeholder addresses only. Always verify wallet details before sending.',
@@ -102,10 +102,15 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
     localStorage.setItem('hardvpn-language', lang);
-    const heroLogo = $('.hero-logo-mobile');
-    if (heroLogo) {
-      heroLogo.hidden = lang !== 'fa';
-      if (lang === 'fa' && !heroLogo.hasAttribute('src')) heroLogo.src = `${base}${heroLogo.dataset.src}`;
+    const heroLogoFa = $('.hero-logo-mobile-fa');
+    const heroLogoEn = $('.hero-logo-mobile-en');
+    if (heroLogoFa) {
+      heroLogoFa.hidden = lang !== 'fa';
+      if (lang === 'fa' && !heroLogoFa.hasAttribute('src')) heroLogoFa.src = `${base}${heroLogoFa.dataset.src}`;
+    }
+    if (heroLogoEn) {
+      heroLogoEn.hidden = lang !== 'en';
+      if (lang === 'en' && !heroLogoEn.hasAttribute('src')) heroLogoEn.src = `${base}${heroLogoEn.dataset.src}`;
     }
     $$('.language-control').forEach(control => {
       const trigger = $('.language-trigger', control);
@@ -148,6 +153,7 @@
     $$('.main-nav').forEach(nav => nav.setAttribute('aria-label', lang === 'fa' ? 'پیمایش اصلی' : 'Main navigation'));
     floatingNavigation?.floating.setAttribute('aria-label', lang === 'fa' ? 'پیمایش شناور' : 'Floating navigation');
     $$('.dialog-close').forEach(button => button.setAttribute('aria-label', lang === 'fa' ? 'بستن' : 'Close'));
+    document.documentElement.classList.remove('language-pending');
   }
   let toastTimer;
   function showToast(message) { const toast = $('#toast'); if (!toast) return; toast.textContent = message; toast.classList.add('visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600); }
