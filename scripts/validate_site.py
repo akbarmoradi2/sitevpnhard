@@ -234,14 +234,16 @@ def validate_workflows():
     deploy = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
     validate = (ROOT / ".github/workflows/validate.yml").read_text(encoding="utf-8")
     required_deploy = (
-        "push:", "- main", "name: github-pages", "contents: read",
+        "push:", "- main", "workflow_dispatch:", "if: github.ref == 'refs/heads/main'", "name: github-pages", "contents: read",
         "pages: write", "id-token: write", "path: production", "name: github-pages", "needs: build", "artifact_name: github-pages", "actions/deploy-pages@v5",
     )
     for marker in required_deploy:
         if marker not in deploy:
             fail(f"Pages deployment workflow is missing {marker!r}")
-    if "pull_request:" in deploy or "workflow_dispatch:" in deploy or "arena/00571745-sitevpnhard" in deploy:
-        fail("production workflow must deploy only on push to main")
+    if "pull_request:" in deploy or "arena/00571745-sitevpnhard" in deploy:
+        fail("production workflow must not deploy pull requests or Arena feature branches")
+    if deploy.count("if: github.ref == 'refs/heads/main'") != 2:
+        fail("push and manual Pages deployments must be restricted to main")
     if "branches:\n      - main" not in deploy:
         fail("production workflow must explicitly target only main")
     if "pull_request:" not in validate or "scripts/validate_site.py" not in validate:
@@ -257,7 +259,7 @@ def main():
     print("PASS: all seven pages use the supplied H mark, bilingual language control, and local X/Twitter flag.")
     print("PASS: local font files, licenses, and CSS font references resolve.")
     print("PASS: all HTML routes and local assets resolve.")
-    print("PASS: deployment is main-push-only; PR validation is separate.")
+    print("PASS: Pages deploy on main push or manual dispatch; PR validation is separate.")
 
 
 if __name__ == "__main__":
