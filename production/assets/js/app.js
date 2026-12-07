@@ -14,7 +14,7 @@
   };
   const languageFlags = {
     en: '<svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="6" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3" d="M12 0v16M0 8h24"/></svg>',
-    fa: `<img src="${base}assets/images/iran-lion-sun-flag.svg" alt="">`
+    fa: `<img src="${base}assets/images/iran-flag-a0b5b8ecf0c50467.svg" alt="">`
   };
 
   const translations = {
