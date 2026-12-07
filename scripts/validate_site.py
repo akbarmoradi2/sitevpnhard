@@ -92,7 +92,7 @@ def validate_bundle():
         if parser.language_options != {"en", "fa"} or parser.language_labels != {"English", "پارسی"}:
             fail(f"{page.relative_to(production)} must include readable English and Persian options")
         markup = page.read_text(encoding="utf-8")
-        if "iran-flag-a0b5b8ecf0c50467.svg" not in markup or "assets/img/flags/iran-lion-sun.svg" in markup:
+        if "iran-flag-tight.svg" not in markup or "assets/img/flags/iran-lion-sun.svg" in markup:
             fail(f"{page.relative_to(production)} must use the exact owner-supplied local Lion and Sun flag")
         for dropdown_marker in ('class="language-trigger"', 'aria-haspopup="listbox"', 'class="language-menu"', 'class="language-option"', 'viewBox="0 0 24 16"'):
             if dropdown_marker not in markup:
@@ -163,7 +163,7 @@ def validate_bundle():
         "assets/images/google-play-simple.svg",
         "assets/images/app-store.svg",
     )
-    for relative in ("assets/images/hardvpn-mark.svg", "assets/images/hardvpn-original-logo.svg", "assets/images/hardvpn-mobile-logo.svg", "assets/images/iran-flag-a0b5b8ecf0c50467.svg", *platform_art):
+    for relative in ("assets/images/hardvpn-mark.svg", "assets/images/hardvpn-original-logo.svg", "assets/images/hardvpn-mobile-logo.svg", "assets/images/iran-flag-tight.svg", *platform_art):
         try:
             root = ET.parse(production / relative).getroot()
         except (ET.ParseError, OSError) as error:
@@ -173,14 +173,14 @@ def validate_bundle():
     hardvpn_mark = (production / "assets/images/hardvpn-mark.svg").read_text(encoding="utf-8")
     if 'viewBox="0 0 512 512"' not in hardvpn_mark or any(color not in hardvpn_mark for color in ("#075BFF", "#08D8F2")):
         fail("supplied HardVpn H SVG must retain its original viewbox and blue/cyan gradients")
-    iran_flag_path = production / "assets/images/iran-flag-a0b5b8ecf0c50467.svg"
+    iran_flag_path = production / "assets/images/iran-flag-tight.svg"
     iran_flag = iran_flag_path.read_text(encoding="utf-8")
     iran_flag_hash = hashlib.sha256(iran_flag_path.read_bytes()).hexdigest()
-    if 'viewBox="0 0 36 36"' not in iran_flag or iran_flag_hash != "a0b5b8ecf0c50467e3e40b768bc2d2d1e0b017e40c71593154f53612e54ab8a9":
-        fail("Persian selector must use the exact supplied X/Twitter flag SVG with its original proportions")
+    if 'viewBox="0 5 36 26"' not in iran_flag or iran_flag_hash != "68362e92d46ac0bc1871681f398c60e422536cfb1e55d840dbbf6c907f49493c":
+        fail("Persian selector must use the exact supplied tight Lion and Sun SVG with its original artwork and proportions")
     flag_notes = production / "assets/images/ATTRIBUTION.md"
-    if not flag_notes.is_file() or "exact X/Twitter flag SVG supplied for the language selector" not in flag_notes.read_text(encoding="utf-8"):
-        fail("Persian flag artwork provenance must identify the supplied exact X/Twitter SVG")
+    if not flag_notes.is_file() or "exact user-supplied Lion and Sun artwork" not in flag_notes.read_text(encoding="utf-8"):
+        fail("Persian flag artwork provenance must identify the exact user-supplied Lion and Sun artwork")
     logo_art = (production / "assets/images/hardvpn-original-logo.svg").read_text(encoding="utf-8")
     if "data:image/webp;base64," not in logo_art or "width=\"1254\" height=\"1254\"" not in logo_art:
         fail("original logo SVG must preserve the supplied artwork in its original 1:1 proportions")
@@ -214,7 +214,7 @@ def validate_bundle():
         "assets/images/hardvpn-original-logo.svg",
         "assets/images/hardvpn-mobile-logo.svg",
         "assets/images/google-play-simple.svg",
-        "assets/images/iran-flag-a0b5b8ecf0c50467.svg",
+        "assets/images/iran-flag-tight.svg",
         "assets/images/ATTRIBUTION.md",
         *platform_art,
         "assets/fonts/inter-latin-variable.woff2",
@@ -256,7 +256,7 @@ def main():
     validate_bundle()
     validate_workflows()
     print("PASS: production bundle matches source files.")
-    print("PASS: all seven pages use the supplied H mark, bilingual language control, and local X/Twitter flag.")
+    print("PASS: all seven pages use the supplied H mark, bilingual language control, and local Lion and Sun flag.")
     print("PASS: local font files, licenses, and CSS font references resolve.")
     print("PASS: all HTML routes and local assets resolve.")
     print("PASS: Pages deploy on main push or manual dispatch; PR validation is separate.")
