@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_ROOTS = ("assets", "download", "privacy", "terms")
@@ -92,6 +93,11 @@ def validate_bundle():
         for dropdown_marker in ('class="language-trigger"', 'aria-haspopup="listbox"', 'class="language-menu"', 'class="language-option"', 'viewBox="0 0 24 16"'):
             if dropdown_marker not in markup:
                 fail(f"{page.relative_to(production)} is missing accessible language dropdown markup: {dropdown_marker}")
+    homepage = (production / "index.html").read_text(encoding="utf-8")
+    if 'src="assets/images/hardvpn-mark.svg"' not in homepage or 'class="community-heart"' not in homepage:
+        fail("homepage must use the supplied H emblem and retain the separate community heart")
+    if 'class="map-center">H</div>' in homepage:
+        fail("community illustration must keep its heart separate from the HardVpn H emblem")
 
     for route in ROUTES:
         if not (production / "download" / route / "index.html").is_file():
@@ -109,7 +115,8 @@ def validate_bundle():
         "HardVpn Inter", "HardVpn Vazirmatn", "font-weight: 100 900", "focus-visible",
         ".language-control:focus-within", ".button:active", ".platform-card:hover",
         ".language-control.is-open .language-menu", ".language-option[aria-selected=\"true\"]",
-        ".platform-icon img", ".detail-platform-icon", "prefers-reduced-motion:reduce",
+        ".platform-icon img", ".detail-platform-icon", ".hardvpn-mark-hero", ".community-heart",
+        "@media(max-width:360px)", "prefers-reduced-motion:reduce",
         "@media(max-width:950px)", "@media(max-width:720px)", "@media(max-width:390px)",
     ):
         if style_rule not in css:
@@ -126,19 +133,41 @@ def validate_bundle():
     ):
         if behavior not in app:
             fail(f"language dropdown behavior is missing {behavior!r}")
-    for icon in ("android", "windows", "apple"):
-        icon_file = production / f"assets/img/platform/{icon}.svg"
-        if not icon_file.is_file() or "<svg" not in icon_file.read_text(encoding="utf-8"):
-            fail(f"missing local SVG platform icon: {icon}")
+    platform_art = (
+        "assets/img/platform/android.svg",
+        "assets/img/platform/ios.svg",
+        "assets/img/platform/windows.svg",
+        "assets/img/platform/macos.svg",
+    )
+    for relative in ("assets/images/hardvpn-mark.svg", *platform_art):
+        try:
+            root = ET.parse(production / relative).getroot()
+        except (ET.ParseError, OSError) as error:
+            fail(f"invalid or missing SVG asset {relative}: {error}")
+        if root.tag.rsplit("}", 1)[-1] != "svg":
+            fail(f"asset is not an SVG document: {relative}")
+    hardvpn_mark = (production / "assets/images/hardvpn-mark.svg").read_text(encoding="utf-8")
+    if 'viewBox="0 0 512 512"' not in hardvpn_mark or any(color not in hardvpn_mark for color in ("#075BFF", "#08D8F2")):
+        fail("supplied HardVpn H SVG must retain its original viewbox and blue/cyan gradients")
+    app_art = production / "assets/js/app.js"
+    app_text = app_art.read_text(encoding="utf-8")
+    for mapping in ("android.svg", "ios.svg", "windows.svg", "macos.svg"):
+        if mapping not in app_text:
+            fail(f"platform detail pages do not map the local artwork {mapping}")
+    artwork_notes = production / "assets/img/platform/ATTRIBUTION.md"
+    if not artwork_notes.is_file() or "original vector artwork" not in artwork_notes.read_text(encoding="utf-8"):
+        fail("platform artwork provenance must identify the original local illustrations")
+    for relative in platform_art:
+        if not (production / relative).is_file():
+            fail(f"missing local platform artwork: {relative}")
     for glyph in ("◉", "⊞", "◌", "⌘"):
-        if glyph in (production / "index.html").read_text(encoding="utf-8"):
+        if glyph in homepage:
             fail(f"generic platform glyph remains in the download cards: {glyph}")
 
     required_assets = (
         "assets/img/hardvpn-official-logo.png",
-        "assets/img/platform/android.svg",
-        "assets/img/platform/windows.svg",
-        "assets/img/platform/apple.svg",
+        "assets/images/hardvpn-mark.svg",
+        *platform_art,
         "assets/fonts/inter-latin-variable.woff2",
         "assets/fonts/vazirmatn-arabic-variable.woff2",
         "assets/fonts/Inter-OFL.txt",

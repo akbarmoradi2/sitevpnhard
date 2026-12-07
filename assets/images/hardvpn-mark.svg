@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">HardVpn H emblem</title>
+  <desc id="desc">A bold white geometric H crossed by a flowing electric-blue and cyan swoosh.</desc>
+  <defs>
+    <linearGradient id="swoosh" x1="74" y1="410" x2="443" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#075BFF"/>
+      <stop offset="0.48" stop-color="#087BFF"/>
+      <stop offset="1" stop-color="#08D8F2"/>
+    </linearGradient>
+    <linearGradient id="white" x1="100" y1="90" x2="410" y2="425" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E8F3FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Geometric H foundation -->
+  <path fill="url(#white)" d="
+    M132 82
+    C113 82 100 96 100 116
+    V396
+    C100 416 113 430 133 430
+    H171
+    C191 430 204 416 204 396
+    V291
+    H308
+    V396
+    C308 416 321 430 341 430
+    H379
+    C399 430 412 416 412 396
+    V116
+    C412 96 399 82 379 82
+    H341
+    C321 82 308 96 308 116
+    V221
+    H204
+    V116
+    C204 96 191 82 171 82
+    Z"/>
+
+  <!-- Signature forward-moving blue/cyan ribbon -->
+  <path fill="url(#swoosh)" d="
+    M68 350
+    C157 258 260 197 390 176
+    C420 171 447 170 470 173
+    C352 204 249 270 177 370
+    C159 395 146 418 137 442
+    H52
+    C57 410 62 379 68 350
+    Z"/>
+  <path fill="#35E7F5" opacity=".92" d="
+    M68 350
+    C157 258 260 197 390 176
+    C420 171 447 170 470 173
+    C433 178 395 187 358 201
+    C248 236 151 299 68 385
+    C68 373 68 361 68 350
+    Z"/>
+</svg>
