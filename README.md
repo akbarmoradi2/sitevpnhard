@@ -27,7 +27,7 @@ The website does not process payments, create accounts, or provision servers. Si
 
 ## Local typography and brand asset
 
-English uses a locally hosted Inter variable WOFF2; Persian uses Vazirmatn variable WOFF2. Both support variable weights 100–900 and are served from `assets/fonts/`, with their SIL Open Font License 1.1 texts included beside the font files and in `production/assets/fonts/`. The supplied HardVpn logo is kept as `assets/img/hardvpn-official-logo.png` and used in the header, footer, and favicon without recoloring or cropping. No font requests go to an external service.
+English uses a locally hosted Inter variable WOFF2; Persian uses Vazirmatn variable WOFF2. Both support variable weights 100–900 and are served from `assets/fonts/`, with their SIL Open Font License 1.1 texts included beside the font files and in `production/assets/fonts/`. The supplied standalone HardVpn H emblem is preserved as `assets/images/hardvpn-mark.svg` and used consistently in the header, footer, and favicon. Platform art and the Persian Lion and Sun flag are local SVGs; no image requests go to an external service.
 
 ## Production files / cPanel
 
