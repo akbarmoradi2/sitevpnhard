@@ -288,7 +288,7 @@ html[dir="rtl"] .card-bottom b{transform:rotate(225deg)}
 /* User-supplied full artwork is requested only for the Persian phone hero. */
 .hero-logo-mobile{display:none}
 .hero-logo-mobile[hidden]{display:none!important}
-.language-flag img[src*="iran-lion-sun-flag"]{object-fit:contain}
+.language-flag{position:relative}.language-flag img[src*="iran-flag-a0b5b8ecf0c50467"]{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 @media(max-width:720px){
   .site-header .brand{order:1}
   .site-header .header-actions{order:2;margin-inline-start:auto;margin-left:0}
