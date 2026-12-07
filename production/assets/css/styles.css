@@ -524,3 +524,7 @@ html[dir="rtl"] .card-bottom b{transform:rotate(225deg)}
   .network-node{opacity:1}
   .network-ripple{opacity:.1;transform:none}
 }
+
+/* Keep the supplied Google Play mark unadorned in cards and platform details. */
+.platform-icon img[src$="/google-play-simple.svg"],.detail-platform-icon[src$="/google-play-simple.svg"]{background:transparent;border:0;border-radius:0;box-shadow:none;filter:none;transition:none;transform:none}
+.platform-card:hover .platform-icon img[src$="/google-play-simple.svg"]{filter:none;transform:none}

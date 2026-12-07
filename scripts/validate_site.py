@@ -34,7 +34,7 @@ class LocalReferences(HTMLParser):
             self.current_option = language
 
     def handle_data(self, data):
-        if self.current_option and data.strip() in {"English", "فارسی"}:
+        if self.current_option and data.strip() in {"English", "پارسی"}:
             self.language_labels.add(data.strip())
 
     def handle_endtag(self, tag):
@@ -88,7 +88,7 @@ def validate_bundle():
         expected_marks = 3 if page == production / "index.html" else 2
         if parser.logo_count != expected_marks:
             fail(f"{page.relative_to(production)} must use the supplied H mark in every brand position")
-        if parser.language_options != {"en", "fa"} or parser.language_labels != {"English", "فارسی"}:
+        if parser.language_options != {"en", "fa"} or parser.language_labels != {"English", "پارسی"}:
             fail(f"{page.relative_to(production)} must include readable English and Persian options")
         markup = page.read_text(encoding="utf-8")
         if "iran-lion-sun-flag.svg" not in markup or "assets/img/flags/iran-lion-sun.svg" in markup:
@@ -107,7 +107,7 @@ def validate_bundle():
         fail("community illustration must keep its heart separate from the HardVpn H emblem")
     if "Even in the Hardest Conditions." in homepage or "Even in the Hardest Conditions." in (ROOT / "assets/js/app.js").read_text(encoding="utf-8"):
         fail("obsolete desktop hero sentence must be removed from the HTML and translations")
-    if 'Freedom to Connect.' not in homepage or 'Google Play icon for Android downloads' not in homepage or 'src="assets/images/hardvpn-google-play-rounded.svg"' not in homepage:
+    if 'Freedom to Connect.' not in homepage or 'Google Play icon for Android downloads' not in homepage or 'src="assets/images/google-play-simple.svg"' not in homepage:
         fail("homepage must use the exact English hero heading and rounded Google Play Android card icon")
     expected_copy = "A resilient, community-minded connection project built around a simple idea: an open internet should be within everyone's reach."
     if expected_copy not in homepage or expected_copy not in (ROOT / "assets/js/app.js").read_text(encoding="utf-8"):
@@ -159,7 +159,7 @@ def validate_bundle():
         "assets/images/apple.svg",
         "assets/images/finder.svg",
         "assets/images/google-play.svg",
-        "assets/images/hardvpn-google-play-rounded.svg",
+        "assets/images/google-play-simple.svg",
         "assets/images/app-store.svg",
     )
     for relative in ("assets/images/hardvpn-mark.svg", "assets/images/hardvpn-original-logo.svg", "assets/images/hardvpn-mobile-logo.svg", "assets/images/iran-lion-sun-flag.svg", *platform_art):
@@ -173,17 +173,19 @@ def validate_bundle():
     if 'viewBox="0 0 512 512"' not in hardvpn_mark or any(color not in hardvpn_mark for color in ("#075BFF", "#08D8F2")):
         fail("supplied HardVpn H SVG must retain its original viewbox and blue/cyan gradients")
     iran_flag = (production / "assets/images/iran-lion-sun-flag.svg").read_text(encoding="utf-8")
-    if any(color not in iran_flag for color in ("#239f40", "#fff", "#da0000", "#d6a02c")):
-        fail("Persian selector must use the exact owner-supplied green-white-red Lion and Sun flag")
+    if 'viewBox="0 0 1454 1082"' not in iran_flag or "data:image/png;base64," not in iran_flag or 'preserveAspectRatio="xMidYMid meet"' not in iran_flag:
+        fail("Persian selector must use the exact supplied Lion and Sun SVG artwork with preserved proportions")
     flag_notes = production / "assets/images/ATTRIBUTION.md"
-    if not flag_notes.is_file() or "exact SVG markup supplied by the project owner" not in flag_notes.read_text(encoding="utf-8"):
+    if not flag_notes.is_file() or "exact Lion and Sun flag SVG supplied for the language selector" not in flag_notes.read_text(encoding="utf-8"):
         fail("Persian flag artwork provenance must identify the supplied exact SVG source")
     logo_art = (production / "assets/images/hardvpn-original-logo.svg").read_text(encoding="utf-8")
     if "data:image/webp;base64," not in logo_art or "width=\"1254\" height=\"1254\"" not in logo_art:
         fail("original logo SVG must preserve the supplied artwork in its original 1:1 proportions")
     app_art = production / "assets/js/app.js"
     app_text = app_art.read_text(encoding="utf-8")
-    for mapping in ("hardvpn-google-play-rounded.svg", "apple.svg", "windows.svg", "finder.svg"):
+    if "selectedName.textContent = lang === 'fa' ? 'پارسی' : 'English'" not in app_text:
+        fail("the dynamically selected Persian language label must read پارسی")
+    for mapping in ("google-play-simple.svg", "apple.svg", "windows.svg", "finder.svg"):
         if mapping not in app_text:
             fail(f"platform detail pages do not map the supplied local artwork {mapping}")
     for asset in ("google-play.svg", "app-store.svg"):
@@ -208,7 +210,7 @@ def validate_bundle():
         "assets/images/hardvpn-mark.svg",
         "assets/images/hardvpn-original-logo.svg",
         "assets/images/hardvpn-mobile-logo.svg",
-        "assets/images/hardvpn-google-play-rounded.svg",
+        "assets/images/google-play-simple.svg",
         "assets/images/iran-lion-sun-flag.svg",
         "assets/images/ATTRIBUTION.md",
         *platform_art,

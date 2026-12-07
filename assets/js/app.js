@@ -7,7 +7,7 @@
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
   const platformArtwork = {
-    android: ['hardvpn-google-play-rounded.svg', 'Google Play icon for Android downloads'],
+    android: ['google-play-simple.svg', 'Google Play icon for Android downloads'],
     windows: ['windows.svg', 'Four-color Windows icon'],
     ios: ['apple.svg', 'Apple logo'],
     macos: ['finder.svg', 'Finder-style macOS icon']
@@ -122,7 +122,7 @@
       trigger.setAttribute('aria-label', label);
       const current = options.find(option => option.dataset.language === lang);
       if (current) {
-        if (selectedName) selectedName.textContent = lang === 'fa' ? 'فارسی' : 'English';
+        if (selectedName) selectedName.textContent = lang === 'fa' ? 'پارسی' : 'English';
         if (selectedFlag) selectedFlag.innerHTML = languageFlags[lang];
       }
       options.forEach(option => {
