@@ -101,21 +101,23 @@ def validate_bundle():
         fail("homepage must use the supplied H emblem and retain the separate community heart")
     if 'class="hero-logo-mobile hero-logo-mobile-fa"' not in homepage or 'data-src="assets/images/hardvpn-original-logo.svg"' not in homepage:
         fail("mobile Persian hero must preserve its supplied HardVpn logo")
-    if 'class="hero-logo-mobile hero-logo-mobile-en"' not in homepage or 'data-src="assets/images/hardvpn-mobile-logo.svg"' not in homepage:
-        fail("English mobile hero must defer-load the exact new owner-supplied logo beside its headline")
+    if 'class="hero-logo-mobile hero-logo-mobile-en"' not in homepage or 'data-src="assets/images/hardvpn-mark.svg"' not in homepage:
+        fail("English mobile hero must use the existing standalone H emblem beside its headline")
     if 'class="map-center">H</div>' in homepage:
         fail("community illustration must keep its heart separate from the HardVpn H emblem")
     if "Even in the Hardest Conditions." in homepage or "Even in the Hardest Conditions." in (ROOT / "assets/js/app.js").read_text(encoding="utf-8"):
         fail("obsolete desktop hero sentence must be removed from the HTML and translations")
-    if 'Freedom to Connect.' not in homepage or 'Google Play icon for Android downloads' not in homepage:
-        fail("homepage must use the exact English hero heading and Google Play Android card icon")
+    if 'Freedom to Connect.' not in homepage or 'Google Play icon for Android downloads' not in homepage or 'src="assets/images/hardvpn-google-play-rounded.svg"' not in homepage:
+        fail("homepage must use the exact English hero heading and rounded Google Play Android card icon")
     expected_copy = "A resilient, community-minded connection project built around a simple idea: an open internet should be within everyone's reach."
     if expected_copy not in homepage or expected_copy not in (ROOT / "assets/js/app.js").read_text(encoding="utf-8"):
         fail("English desktop and mobile hero descriptions must retain the exact approved wording")
     if 'classList.add("language-pending")' not in homepage:
         fail("persisted Persian language must be set before the initial render")
-    if homepage.count('class="connection-path path-') != 5 or homepage.count('class="connection-node"') != 5:
-        fail("community heart must have exactly five connection paths and five endpoint nodes")
+    if homepage.count('class="network-link primary-link ') != 9 or homepage.count('class="network-node node-') != 9 or homepage.count('class="community-heart"') != 1:
+        fail("community graphic must keep its central heart connected through nine curved links to nine outer nodes")
+    if homepage.count('اتصال آزاد، حتی در سخت‌ترین شرایط اینترنت') != 1 or 'class="hero-persian"' not in homepage:
+        fail("mobile hero must show the single approved Persian tagline in both language modes")
 
     for route in ROUTES:
         if not (production / "download" / route / "index.html").is_file():
@@ -133,14 +135,14 @@ def validate_bundle():
         "HardVpn Inter", "HardVpn Vazirmatn", "font-weight: 100 900", "focus-visible",
         ".language-control:focus-within", ".button:active", ".platform-card:hover",
         ".language-control.is-open .language-menu", ".language-option[aria-selected=\"true\"]",
-        ".platform-icon img", ".detail-platform-icon", ".hardvpn-mark-hero", ".hero-logo-mobile", ".community-heart", ".network-line::after", "@keyframes network-flow", "html.language-pending body",
+        ".platform-icon img", ".detail-platform-icon", ".hardvpn-mark-hero", ".hero-logo-mobile", ".community-heart", ".community-network-svg", ".network-link", "@keyframes network-ripple-expand", "html.language-pending body",
         ".copy-mobile", "@media(max-width:350px)", "prefers-reduced-motion:reduce",
         "@media(max-width:950px)", "@media(max-width:720px)", "@media(max-width:390px)",
     ):
         if style_rule not in css:
             fail(f"typography/control/responsive styles are missing {style_rule!r}")
     for match in re.findall(r"url\((?:\"|')?([^\"')]+)", css):
-        if match.startswith(("data:", "http:", "https:", "//")):
+        if match.startswith(("#", "data:", "http:", "https:", "//")):
             continue
         resolve_reference(production / "assets/css/styles.css", match, production)
 
@@ -157,6 +159,7 @@ def validate_bundle():
         "assets/images/apple.svg",
         "assets/images/finder.svg",
         "assets/images/google-play.svg",
+        "assets/images/hardvpn-google-play-rounded.svg",
         "assets/images/app-store.svg",
     )
     for relative in ("assets/images/hardvpn-mark.svg", "assets/images/hardvpn-original-logo.svg", "assets/images/hardvpn-mobile-logo.svg", "assets/images/iran-lion-sun-flag.svg", *platform_art):
@@ -180,14 +183,14 @@ def validate_bundle():
         fail("original logo SVG must preserve the supplied artwork in its original 1:1 proportions")
     app_art = production / "assets/js/app.js"
     app_text = app_art.read_text(encoding="utf-8")
-    for mapping in ("google-play.svg", "apple.svg", "windows.svg", "finder.svg"):
+    for mapping in ("hardvpn-google-play-rounded.svg", "apple.svg", "windows.svg", "finder.svg"):
         if mapping not in app_text:
             fail(f"platform detail pages do not map the supplied local artwork {mapping}")
     for asset in ("google-play.svg", "app-store.svg"):
         if asset not in app_text and asset not in homepage:
             if not (production / "assets/images" / asset).is_file():
                 fail(f"missing supplied store badge SVG: {asset}")
-    for copy_key in ("heroTitleMobile", "heroCopyMobile", "introTitleMobile", "downloadCopyMobile", "supportTitleMobile", "communityTitleMobile"):
+    for copy_key in ("heroTitleMobile", "introTitleMobile", "downloadCopyMobile", "supportTitleMobile", "communityTitleMobile"):
         if copy_key not in app_text:
             fail(f"mobile-first bilingual copy is missing {copy_key}")
     artwork_notes = production / "assets/images/ATTRIBUTION.md"
@@ -205,6 +208,7 @@ def validate_bundle():
         "assets/images/hardvpn-mark.svg",
         "assets/images/hardvpn-original-logo.svg",
         "assets/images/hardvpn-mobile-logo.svg",
+        "assets/images/hardvpn-google-play-rounded.svg",
         "assets/images/iran-lion-sun-flag.svg",
         "assets/images/ATTRIBUTION.md",
         *platform_art,
