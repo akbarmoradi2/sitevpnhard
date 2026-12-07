@@ -2,6 +2,7 @@
 """Dependency-free checks for the HardVpn static site and Pages deployment."""
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +14,10 @@ class LocalReferences(HTMLParser):
     def __init__(self):
         super().__init__()
         self.references = []
+        self.logo_count = 0
+        self.language_options = set()
+        self.language_labels = set()
+        self.current_option = None
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
@@ -20,6 +25,19 @@ class LocalReferences(HTMLParser):
             value = attributes.get(key, "")
             if value and not value.startswith(("#", "//", "http:", "https:", "mailto:", "data:", "javascript:")):
                 self.references.append(value)
+        if tag == "img" and "hardvpn-official-logo" in attributes.get("src", ""):
+            self.logo_count += 1
+        if tag == "option" and attributes.get("value") in {"en", "fa"}:
+            self.language_options.add(attributes["value"])
+            self.current_option = attributes["value"]
+
+    def handle_data(self, data):
+        if self.current_option and data.strip():
+            self.language_labels.add(data.strip())
+
+    def handle_endtag(self, tag):
+        if tag == "option":
+            self.current_option = None
 
 
 def fail(message):
@@ -34,6 +52,15 @@ def site_files(root):
     return files
 
 
+def resolve_reference(page, reference, root):
+    clean = reference.split("#", 1)[0].split("?", 1)[0]
+    target = (page.parent / clean).resolve()
+    if target.is_dir():
+        target /= "index.html"
+    if not target.is_file():
+        fail(f"broken local reference in {page.relative_to(root)}: {reference}")
+
+
 def validate_bundle():
     source_files = site_files(ROOT)
     production = ROOT / "production"
@@ -45,42 +72,60 @@ def validate_bundle():
         extra = sorted(map(str, production_files - source_files))
         fail(f"production bundle file list differs (missing={missing}, extra={extra})")
     for relative in sorted(source_files):
-        source = ROOT / relative
-        published = production / relative
-        if source.read_bytes() != published.read_bytes():
+        if (ROOT / relative).read_bytes() != (production / relative).read_bytes():
             fail(f"production copy is out of date: {relative}")
 
     html_pages = sorted(production.rglob("*.html"))
-    if len(html_pages) < 7:
-        fail(f"expected homepage, four platform pages, privacy and terms; found {len(html_pages)} HTML pages")
+    if len(html_pages) != 7:
+        fail(f"expected exactly seven HTML pages; found {len(html_pages)}")
     for page in html_pages:
         parser = LocalReferences()
         parser.feed(page.read_text(encoding="utf-8"))
         for reference in parser.references:
-            clean = reference.split("#", 1)[0].split("?", 1)[0]
-            target = (page.parent / clean).resolve()
-            if target.is_dir():
-                target /= "index.html"
-            if not target.is_file():
-                fail(f"broken local reference in {page.relative_to(production)}: {reference}")
+            resolve_reference(page, reference, production)
+        if parser.logo_count != 2:
+            fail(f"{page.relative_to(production)} must use the supplied logo in header and footer")
+        if parser.language_options != {"en", "fa"} or parser.language_labels != {"English", "فارسی"}:
+            fail(f"{page.relative_to(production)} must include readable English and Persian options")
 
     for route in ROUTES:
         if not (production / "download" / route / "index.html").is_file():
             fail(f"missing platform page: {route}")
+
+    css = (production / "assets/css/styles.css").read_text(encoding="utf-8")
+    for style_rule in (
+        "HardVpn Inter", "HardVpn Vazirmatn", "font-weight: 100 900", "focus-visible",
+        ".language-control:focus-within", ".button:active", ".platform-card:hover",
+        "@media(max-width:950px)", "@media(max-width:720px)", "@media(max-width:390px)",
+    ):
+        if style_rule not in css:
+            fail(f"typography/control/responsive styles are missing {style_rule!r}")
+    for match in re.findall(r"url\((?:\"|')?([^\"')]+)", css):
+        if match.startswith(("data:", "http:", "https:", "//")):
+            continue
+        resolve_reference(production / "assets/css/styles.css", match, production)
+
+    required_assets = (
+        "assets/img/hardvpn-official-logo.png",
+        "assets/fonts/inter-latin-variable.woff2",
+        "assets/fonts/vazirmatn-arabic-variable.woff2",
+        "assets/fonts/Inter-OFL.txt",
+        "assets/fonts/Vazirmatn-OFL.txt",
+    )
+    for asset in required_assets:
+        if not (production / asset).is_file():
+            fail(f"missing local asset or font license: {asset}")
+    for license_file in ("Inter-OFL.txt", "Vazirmatn-OFL.txt"):
+        if "SIL OPEN FONT LICENSE Version 1.1" not in (production / "assets/fonts" / license_file).read_text(encoding="utf-8"):
+            fail(f"missing OFL attribution in {license_file}")
 
 
 def validate_workflows():
     deploy = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
     validate = (ROOT / ".github/workflows/validate.yml").read_text(encoding="utf-8")
     required_deploy = (
-        "push:",
-        "- main",
-        "name: github-pages",
-        "contents: read",
-        "pages: write",
-        "id-token: write",
-        "path: production",
-        "actions/deploy-pages@v4",
+        "push:", "- main", "name: github-pages", "contents: read",
+        "pages: write", "id-token: write", "path: production", "actions/deploy-pages@v4",
     )
     for marker in required_deploy:
         if marker not in deploy:
@@ -99,7 +144,9 @@ def main():
     validate_bundle()
     validate_workflows()
     print("PASS: production bundle matches source files.")
-    print("PASS: all HTML routes and relative assets resolve.")
+    print("PASS: all seven pages use the supplied logo and bilingual language control.")
+    print("PASS: local font files, licenses, and CSS font references resolve.")
+    print("PASS: all HTML routes and local assets resolve.")
     print("PASS: deployment is main-push-only; PR validation is separate.")
 
 

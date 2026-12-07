@@ -1,6 +1,6 @@
 # HardVpn — static website
 
-A fast, responsive, bilingual (English / فارسی) static website for HardVpn, built with HTML, CSS, SVG, and vanilla JavaScript. No build step, framework, server runtime, external font, or CDN is required. The production-ready copy is in [`production/`](production/).
+A fast, responsive, bilingual (English / فارسی) static website for HardVpn, built with HTML, CSS, SVG, locally hosted fonts and vanilla JavaScript. No build step, framework, server runtime, external font service, or CDN is required. The production-ready copy is in [`production/`](production/).
 
 ## Run locally on Windows
 
@@ -24,6 +24,10 @@ Edit `assets/js/config.js` and then copy the updated assets/pages into `producti
 - `wallets.btc` and `wallets.eth`
 
 The website does not process payments, create accounts, or provision servers. Sign-in and sign-up display a “Coming soon” notice.
+
+## Local typography and brand asset
+
+English uses a locally hosted Inter variable WOFF2; Persian uses Vazirmatn variable WOFF2. Both support variable weights 100–900 and are served from `assets/fonts/`, with their SIL Open Font License 1.1 texts included beside the font files and in `production/assets/fonts/`. The supplied HardVpn logo is kept as `assets/img/hardvpn-official-logo.png` and used in the header, footer, and favicon without recoloring or cropping. No font requests go to an external service.
 
 ## Production files / cPanel
 
