@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a12">
+  <meta name="description" content="HardVpn — freedom to connect, even in the hardest conditions. A community-powered project for internet freedom.">
+  <title>HardVpn — Freedom to Connect</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body data-page="home">
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" data-route="home" href="./" aria-label="HardVpn home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3.5 34 9v10.3c0 8.1-5.4 14.3-14 17.2C11.4 33.6 6 27.4 6 19.3V9L20 3.5Z"/><path d="M14 25V15h5.8c3.6 0 5.6 1.7 5.6 4.6 0 2.8-2 4.4-5.6 4.4H14Zm0 0v4"/></svg></span>
+        <span class="brand-word">Hard<span>Vpn</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a data-i18n="navHome" data-route="home" href="./">Home</a>
+        <a data-i18n="navDownload" data-route="download" href="#downloads">Download</a>
+        <a data-i18n="navSupport" data-route="support" href="#support">Support Us</a>
+        <a data-i18n="navCommunity" data-route="community" href="#community">Community Network</a>
+      </nav>
+      <div class="header-actions">
+        <label class="language-control"><span class="sr-only" data-i18n="languageLabel">Language</span><span class="globe" aria-hidden="true">◎</span><select id="language-select" aria-label="Language"><option value="en">EN</option><option value="fa">فا</option></select></label>
+        <button class="text-button auth-trigger" data-i18n="signIn" type="button">Sign In</button>
+        <button class="button button-small button-outline auth-trigger" data-i18n="signUp" type="button">Sign Up</button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-grid"></div>
+        <div class="hero-content">
+          <div class="eyebrow"><span class="status-dot"></span><span data-i18n="heroEyebrow">A community-powered freedom project</span></div>
+          <h1 id="hero-title" data-i18n="heroTitle">Freedom to Connect.<br>Even in the Hardest Conditions.</h1>
+          <p class="hero-persian" lang="fa" dir="rtl">«اتصال آزاد، حتی در سخت‌ترین شرایط اینترنت»</p>
+          <p class="hero-copy" data-i18n="heroCopy">A resilient, community-minded connection project built around a simple idea: an open internet should be within everyone's reach.</p>
+          <div class="hero-actions"><a class="button button-primary" data-route="download" href="#downloads"><span data-i18n="downloadNow">Explore downloads</span><span class="arrow" aria-hidden="true">↗</span></a><a class="button button-quiet" data-route="support" href="#support"><span data-i18n="supportUs">Support Us</span><span class="arrow" aria-hidden="true">↗</span></a></div>
+          <div class="hero-note"><span class="note-line"></span><span data-i18n="heroNote">Built for people. Sustained by community.</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="art-halo"></div><div class="art-ring ring-outer"></div><div class="art-ring ring-middle"></div><div class="art-ring ring-inner"></div><div class="art-core"><svg viewBox="0 0 90 90"><path d="M45 10 72 20v19.5c0 15.6-10.4 27.5-27 33-16.6-5.5-27-17.4-27-33V20l27-10Z"/><path d="M35 50V33h10c6 0 9 2.9 9 7.7 0 4.7-3.2 7.3-9 7.3H35Zm0 0v7"/></svg></div><span class="orbit-label label-a">OPEN ACCESS <i></i></span><span class="orbit-label label-b"><i></i> COMMUNITY POWERED</span><span class="signal signal-a"></span><span class="signal signal-b"></span><span class="signal signal-c"></span></div>
+        <div class="hero-bottom"><span data-i18n="heroFootLeft">Privacy-minded by design</span><span class="hero-bottom-center"><i></i><span data-i18n="heroFootCenter">No borders. No barriers.</span></span><span data-i18n="heroFootRight">Made for a more open internet</span></div>
+      </section>
+
+      <section class="intro section-pad">
+        <div class="section-kicker"><span>01</span><span data-i18n="introKicker">OUR PURPOSE</span></div>
+        <div class="intro-grid"><h2 data-i18n="introTitle">The internet belongs<br>to <em>everyone.</em></h2><div><p data-i18n="introCopy">HardVpn is an independent community project exploring accessible ways to stay connected. We believe technology can help people reach information, communicate freely, and support one another.</p><a class="inline-link" data-route="community" href="#community"><span data-i18n="learnCommunity">Discover the community network</span><span>↗</span></a></div></div>
+      </section>
+
+      <section class="downloads section-pad" id="downloads">
+        <div class="section-heading"><div><div class="section-kicker"><span>02</span><span data-i18n="downloadKicker">GET CONNECTED</span></div><h2 data-i18n="downloadTitle">Find your way in.</h2><p data-i18n="downloadCopy">Choose your platform to explore the current download information.</p></div><span class="section-index">H / 02</span></div>
+        <div class="platform-grid">
+          <a class="platform-card" data-route="android" href="download/android/"><span class="platform-icon android-icon">◉</span><span class="platform-number">01 / <span data-i18n="mobileType">MOBILE</span></span><h3>Android</h3><span class="card-bottom"><span data-i18n="viewDetails">View platform details</span><b>↗</b></span></a>
+          <a class="platform-card" data-route="windows" href="download/windows/"><span class="platform-icon windows-icon">⊞</span><span class="platform-number">02 / <span data-i18n="desktopType">DESKTOP</span></span><h3>Windows</h3><span class="card-bottom"><span data-i18n="viewDetails">View platform details</span><b>↗</b></span></a>
+          <a class="platform-card" data-route="ios" href="download/ios/"><span class="platform-icon apple-icon">◌</span><span class="platform-number">03 / <span data-i18n="mobileType">MOBILE</span></span><h3>iOS</h3><span class="card-bottom"><span data-i18n="viewDetails">View platform details</span><b>↗</b></span></a>
+          <a class="platform-card" data-route="macos" href="download/macos/"><span class="platform-icon mac-icon">⌘</span><span class="platform-number">04 / <span data-i18n="desktopType">DESKTOP</span></span><h3>macOS</h3><span class="card-bottom"><span data-i18n="viewDetails">View platform details</span><b>↗</b></span></a>
+        </div>
+        <p class="placeholder-note"><span class="info-mark">i</span><span data-i18n="downloadPlaceholder">Download destinations are being prepared. No unofficial links are provided.</span></p>
+      </section>
+
+      <section class="support section-pad" id="support">
+        <div class="support-glow"></div><div class="section-heading support-heading"><div><div class="section-kicker"><span>03</span><span data-i18n="supportKicker">COMMUNITY SUPPORTED</span></div><h2 data-i18n="supportTitle">Keep HardVpn Alive.<br><em>Support Internet Freedom.</em></h2><p data-i18n="supportCopy">HardVpn is built for the community, and it can only keep moving with the community behind it. Your support helps sustain independent work and a more open internet.</p></div><span class="support-symbol" aria-hidden="true">H<span>+</span></span></div>
+        <div class="donation-layout"><div class="donate-card donate-paypal"><div class="donate-card-top"><span class="donate-number">01</span><span class="donate-type" data-i18n="directSupport">DIRECT SUPPORT</span></div><h3 data-i18n="paypalTitle">Support with PayPal</h3><p data-i18n="paypalCopy">Make a contribution through our official PayPal page when it is available.</p><a class="button button-primary donate-link" data-config-link="paypal" href="#" target="_blank" rel="noopener"><span data-i18n="donatePaypal">Donate with PayPal</span><span class="arrow">↗</span></a><small data-i18n="placeholderLink">Payment link placeholder — no payment is processed here.</small></div>
+          <div class="donate-card crypto-card"><div class="donate-card-top"><span class="donate-number">02</span><span class="donate-type" data-i18n="cryptoSupport">CRYPTO CONTRIBUTION</span></div><h3 data-i18n="cryptoTitle">Support with crypto</h3><p data-i18n="cryptoCopy">Wallet details will be published here after they are verified.</p><div class="wallet-list"><div class="wallet-row"><span class="coin-badge">₿</span><span><b>Bitcoin</b><small data-i18n="btcNetwork">Bitcoin network</small></span><code data-wallet="btc">BTC_ADDRESS_PLACEHOLDER</code><button class="copy-button" type="button" data-copy="btc" data-i18n="copy">Copy</button></div><div class="wallet-row"><span class="coin-badge coin-eth">Ξ</span><span><b>Ethereum</b><small data-i18n="ethNetwork">Ethereum network</small></span><code data-wallet="eth">ETH_ADDRESS_PLACEHOLDER</code><button class="copy-button" type="button" data-copy="eth" data-i18n="copy">Copy</button></div></div><small data-i18n="walletPlaceholder">Placeholder addresses only. Always verify wallet details before sending.</small></div>
+        </div>
+      </section>
+
+      <section class="community section-pad" id="community"><div class="community-visual" aria-hidden="true"><div class="network-map"><span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span><span class="node n5"></span><span class="node n6"></span><span class="network-line l1"></span><span class="network-line l2"></span><span class="network-line l3"></span><span class="network-line l4"></span><span class="network-line l5"></span><div class="map-center">H</div></div><span class="map-caption" data-i18n="mapCaption">COMMUNITY / EVERYWHERE</span></div><div class="community-copy"><div class="section-kicker"><span>04</span><span data-i18n="communityKicker">COMMUNITY NETWORK</span></div><h2 data-i18n="communityTitle">Bring your server.<br><em>Expand the network.</em></h2><p data-i18n="communityCopy">Have a VPS and want to contribute? We welcome server owners interested in supporting a community-powered network. Contributions are voluntary, coordinated, and guided by documentation — no automated provisioning or unsafe install scripts.</p><div class="community-actions"><a class="button button-primary docs-link" data-config-link="docs" href="#" target="_blank" rel="noopener"><span data-i18n="contribute">Contribute a server</span><span class="arrow">↗</span></a><a class="inline-link docs-link" data-config-link="docs" href="#"><span data-i18n="readDocs">Read contribution notes</span><span>↗</span></a></div><small data-i18n="docsPlaceholder">Documentation link placeholder — setup guidance is not published yet.</small></div></section>
+    </main>
+
+    <footer class="site-footer"><div class="footer-main"><div class="footer-brand"><a class="brand" data-route="home" href="./"><span class="brand-mark"><svg viewBox="0 0 40 40"><path d="M20 3.5 34 9v10.3c0 8.1-5.4 14.3-14 17.2C11.4 33.6 6 27.4 6 19.3V9L20 3.5Z"/><path d="M14 25V15h5.8c3.6 0 5.6 1.7 5.6 4.6 0 2.8-2 4.4-5.6 4.4H14Zm0 0v4"/></svg></span><span class="brand-word">Hard<span>Vpn</span></span></a><p data-i18n="footerTag">Freedom to connect, built together.</p></div><div class="footer-column"><h4 data-i18n="footerExplore">EXPLORE</h4><a data-route="download" href="#downloads" data-i18n="navDownload">Download</a><a data-route="support" href="#support" data-i18n="navSupport">Support Us</a><a data-route="community" href="#community" data-i18n="navCommunity">Community Network</a></div><div class="footer-column"><h4 data-i18n="footerInfo">INFORMATION</h4><a data-route="privacy" href="privacy/" data-i18n="privacy">Privacy Policy</a><a data-route="terms" href="terms/" data-i18n="terms">Terms of Service</a></div><div class="footer-note"><span class="footer-light"></span><span data-i18n="footerNote">Independent by nature.<br>Open by intention.</span></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> HardVpn. <span data-i18n="copyright">All rights reserved.</span></span><span data-i18n="footerDomain">hardvpn.net · A community project</span></div></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="coming-dialog" id="coming-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><span class="dialog-icon">✳</span><p class="section-kicker" data-i18n="comingKicker">ON THE WAY</p><h2 data-i18n="comingTitle">Coming soon.</h2><p data-i18n="comingCopy">Accounts are not available yet. HardVpn is currently focused on building the project in the open.</p><button class="button button-primary dialog-ok" type="button" data-i18n="gotIt">Got it</button></dialog>
+</body>
+</html>
