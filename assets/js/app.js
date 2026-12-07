@@ -6,6 +6,12 @@
   const config = window.HARDVPN_CONFIG || {};
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
+  const platformArtwork = {
+    android: ['android.svg', 'Colorful Android platform icon'],
+    windows: ['windows.svg', 'Four-color Windows-inspired platform icon'],
+    ios: ['ios.svg', 'Blue App Store-inspired iOS platform icon'],
+    macos: ['macos.svg', 'Friendly Finder-inspired macOS platform icon']
+  };
   const languageFlags = {
     en: '<svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="6" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3" d="M12 0v16M0 8h24"/></svg>',
     fa: '<svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#239f40" d="M0 0h24v5.34H0z"/><path fill="#fff" d="M0 5.33h24v5.34H0z"/><path fill="#da0000" d="M0 10.66h24V16H0z"/><path fill="#da0000" d="M12 6.35c-.5.75-1.34 1.05-1.34 1.65S11.5 9 12 9.65c.5-.65 1.34-1.05 1.34-1.65S12.5 7.1 12 6.35Zm-1.8-.6.5.35-.42.35.23.8-.48.18-.4-.65-.4.65-.48-.18.23-.8-.42-.35.5-.35-.05-.5.5.12.22-.38.22.38.5-.12-.05.5Zm3.6 0-.5.35.42.35-.23.8.48.18.4-.65.4.65.48-.18-.23-.8.42-.35-.5-.35.05-.5-.5.12-.22-.38-.22.38-.5-.12.05.5Z"/></svg>'
@@ -79,7 +85,7 @@
     if (!main || page === 'home') return;
     if (['android','windows','ios','macos'].includes(page)) {
       const platform = translations[lang].platforms[page];
-      main.innerHTML = `<section class="subpage-hero"><div class="section-kicker"><span>H / 0${['android','windows','ios','macos'].indexOf(page)+1}</span><span data-i18n="detailEyebrow">${tr('detailEyebrow')}</span></div><div class="detail-icon"><img class="detail-platform-icon" src="${base}assets/img/platform/${page === 'ios' || page === 'macos' ? 'apple' : page}.svg" alt="${platform}" width="46" height="46"></div><p class="detail-status">${tr('detailStatus')}</p><h1>${tr('detailTitle').replace('{platform}', platform)}</h1><p class="detail-description">${tr('detailCopy').replaceAll('{platform}', platform)}</p><a class="button button-primary detail-download" href="#"><span>${tr('detailButton').replace('{platform}', platform)}</span><span class="arrow">↗</span></a><p class="detail-safe">${tr('detailSafe')}</p><a class="inline-link" data-route="download" href="#"><span>${tr('detailBack')}</span><span>←</span></a></section>`;
+      main.innerHTML = `<section class="subpage-hero"><div class="section-kicker"><span>H / 0${['android','windows','ios','macos'].indexOf(page)+1}</span><span data-i18n="detailEyebrow">${tr('detailEyebrow')}</span></div><div class="detail-icon"><img class="detail-platform-icon" src="${base}assets/img/platform/${platformArtwork[page][0]}" alt="${platformArtwork[page][1]}" width="80" height="80" loading="eager" decoding="async"></div><p class="detail-status">${tr('detailStatus')}</p><h1>${tr('detailTitle').replace('{platform}', platform)}</h1><p class="detail-description">${tr('detailCopy').replaceAll('{platform}', platform)}</p><a class="button button-primary detail-download" href="#"><span>${tr('detailButton').replace('{platform}', platform)}</span><span class="arrow">↗</span></a><p class="detail-safe">${tr('detailSafe')}</p><a class="inline-link" data-route="download" href="#"><span>${tr('detailBack')}</span><span>←</span></a></section>`;
       const url = config.downloads && config.downloads[page];
       const button = $('.detail-download');
       if (url) { button.href = url; button.target = '_blank'; button.rel = 'noopener'; }
