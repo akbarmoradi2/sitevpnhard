@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">Lion and Sun Iranian tricolor flag</title>
+  <desc id="desc">Green, white and red horizontal stripes with a golden lion holding a sword before a golden sun.</desc>
+  <!-- Lightweight, self-contained vector artwork; no fonts, filters, scripts or external assets. -->
+  <rect width="640" height="400" fill="#fff"/>
+  <path fill="#239f40" d="M0 0h640v133.333H0z"/>
+  <path fill="#da0000" d="M0 266.667h640V400H0z"/>
+
+  <!-- Sun disk and rays -->
+  <g fill="#e5ad32">
+    <circle cx="337" cy="197" r="48"/>
+    <path d="M337 137l-7 12h14zM337 257l-7-12h14zM277 197l12-7v14zM397 197l-12-7v14z
+      M294.6 154.6l3 14 10-10zM379.4 239.4l-3-14-10 10zM294.6 239.4l13-4-10-10zM379.4 154.6l-13 4 10 10z"/>
+    <path d="M337 143l-3 10h6zM337 251l-3-10h6zM283 197l10-3v6zM391 197l-10-3v6z"/>
+  </g>
+
+  <!-- Stylized heraldic lion, facing left -->
+  <g fill="#d6a02c" stroke="#9c6c18" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- mane -->
+    <path d="M316 158
+      C300 145 280 151 275 168
+      C258 173 254 192 264 205
+      C254 222 266 240 282 241
+      C288 258 309 263 322 251
+      C340 256 355 242 352 225
+      C366 211 361 190 347 184
+      C345 166 330 155 316 158Z"/>
+    <!-- body -->
+    <path d="M286 194
+      C304 180 328 178 351 188
+      C367 195 379 209 382 226
+      L372 237 361 229
+      C350 242 331 246 312 238
+      L299 249 289 243 297 226
+      C283 218 278 205 286 194Z"/>
+    <!-- head -->
+    <path d="M281 176
+      C269 169 257 175 254 187
+      L243 195 257 199
+      C255 211 263 220 276 220
+      L289 211 294 194Z"/>
+    <!-- ears and muzzle -->
+    <path d="M266 174l-2-12 13 8M253 190l-12 4 13 6"/>
+    <!-- front legs -->
+    <path d="M323 226l-4 35 9 2 10-29 7 28 10-1-2-39"/>
+    <!-- rear legs -->
+    <path d="M359 222l7 31 10-1-1-27 12 20 9-5-13-28"/>
+    <!-- tail -->
+    <path d="M380 204c23-16 29-34 20-46-7-9-18-5-18 3 0 6 8 8 11 3"/>
+    <!-- sword -->
+    <path d="M250 199l-7-4-5 8 8 5 4-9Z" fill="#d6a02c"/>
+    <path d="M243 204l-17 42 4 2 19-41Z" fill="#f3f0e5" stroke="#9c6c18"/>
+  </g>
+  <!-- Small facial details -->
+  <g fill="none" stroke="#714b16" stroke-width="2" stroke-linecap="round">
+    <path d="M260 188l6 1M270 204l8 2M278 181c5 4 8 9 8 15"/>
+  </g>
+</svg>

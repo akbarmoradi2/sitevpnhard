@@ -7,14 +7,14 @@
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
   const platformArtwork = {
-    android: ['android.svg', 'Google Play logo'],
-    windows: ['windows.svg', 'Four-color Windows-inspired platform icon'],
-    ios: ['ios.svg', 'Apple App Store logo'],
-    macos: ['macos.svg', 'Original Finder-inspired macOS icon']
+    android: ['android.svg', 'Android robot icon'],
+    windows: ['windows.svg', 'Four-color Windows icon'],
+    ios: ['apple.svg', 'Apple logo'],
+    macos: ['finder.svg', 'Finder-style macOS icon']
   };
   const languageFlags = {
     en: '<svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="6" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3" d="M12 0v16M0 8h24"/></svg>',
-    fa: `<img src="${base}assets/img/flags/iran-lion-sun.svg" alt="">`
+    fa: `<img src="${base}assets/images/iran-lion-sun-flag.svg" alt="">`
   };
 
   const translations = {
@@ -85,7 +85,7 @@
     if (!main || page === 'home') return;
     if (['android','windows','ios','macos'].includes(page)) {
       const platform = translations[lang].platforms[page];
-      main.innerHTML = `<section class="subpage-hero"><div class="section-kicker"><span>H / 0${['android','windows','ios','macos'].indexOf(page)+1}</span><span data-i18n="detailEyebrow">${tr('detailEyebrow')}</span></div><div class="detail-icon"><img class="detail-platform-icon" src="${base}assets/img/platform/${platformArtwork[page][0]}" alt="${platformArtwork[page][1]}" width="80" height="80" loading="eager" decoding="async"></div><p class="detail-status">${tr('detailStatus')}</p><h1>${tr('detailTitle').replace('{platform}', platform)}</h1><p class="detail-description">${tr('detailCopy').replaceAll('{platform}', platform)}</p><a class="button button-primary detail-download" href="#"><span>${tr('detailButton').replace('{platform}', platform)}</span><span class="arrow">↗</span></a><p class="detail-safe">${tr('detailSafe')}</p><a class="inline-link" data-route="download" href="#"><span>${tr('detailBack')}</span><span>←</span></a></section>`;
+      main.innerHTML = `<section class="subpage-hero"><div class="section-kicker"><span>H / 0${['android','windows','ios','macos'].indexOf(page)+1}</span><span data-i18n="detailEyebrow">${tr('detailEyebrow')}</span></div><div class="detail-icon"><img class="detail-platform-icon" src="${base}assets/images/${platformArtwork[page][0]}" alt="${platformArtwork[page][1]}" width="80" height="80" loading="eager" decoding="async"></div><p class="detail-status">${tr('detailStatus')}</p><h1>${tr('detailTitle').replace('{platform}', platform)}</h1><p class="detail-description">${tr('detailCopy').replaceAll('{platform}', platform)}</p><a class="button button-primary detail-download" href="#"><span>${tr('detailButton').replace('{platform}', platform)}</span><span class="arrow">↗</span></a><p class="detail-safe">${tr('detailSafe')}</p><a class="inline-link" data-route="download" href="#"><span>${tr('detailBack')}</span><span>←</span></a></section>`;
       const url = config.downloads && config.downloads[page];
       const button = $('.detail-download');
       if (url) { button.href = url; button.target = '_blank'; button.rel = 'noopener'; }
@@ -102,6 +102,11 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
     localStorage.setItem('hardvpn-language', lang);
+    const heroLogo = $('.hero-logo-mobile');
+    if (heroLogo) {
+      heroLogo.hidden = lang !== 'fa';
+      if (lang === 'fa' && !heroLogo.hasAttribute('src')) heroLogo.src = `${base}${heroLogo.dataset.src}`;
+    }
     $$('.language-control').forEach(control => {
       const trigger = $('.language-trigger', control);
       const selectedName = $('.language-name', control);
@@ -209,6 +214,11 @@
     control.classList.add('is-open');
     trigger.setAttribute('aria-expanded', 'true');
     menu.setAttribute('aria-hidden', 'false');
+    const deferredIranFlag = $('.language-option[data-language="fa"] img[data-src]', control);
+    if (deferredIranFlag) {
+      deferredIranFlag.src = deferredIranFlag.dataset.src;
+      deferredIranFlag.removeAttribute('data-src');
+    }
     if (focusSelected) ($('.language-option[aria-selected="true"]', control) || $('.language-option', control))?.focus();
   }
   function wireInteractions() {

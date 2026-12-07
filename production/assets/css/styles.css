@@ -286,3 +286,37 @@ html[dir="rtl"] .card-bottom b{transform:rotate(225deg)}
   .platform-card h3{font-size:14px}
   .card-bottom{font-size:8px}
 }
+
+/* User-supplied full artwork is requested only for the Persian phone hero. */
+.hero-logo-mobile{display:none}
+.hero-logo-mobile[hidden]{display:none!important}
+.network-line{overflow:hidden;background:linear-gradient(90deg,rgba(85,191,244,.08),rgba(85,191,244,.28),rgba(85,191,244,.08))}
+.network-line::after{content:"";position:absolute;inset:-.5px 0;background:linear-gradient(90deg,transparent 0%,rgba(99,220,255,.12) 28%,rgba(143,237,255,.85) 50%,rgba(99,220,255,.12) 72%,transparent 100%);background-size:220% 100%;animation:network-flow 3.6s linear infinite;opacity:.75}
+.network-line.l2::after{animation-delay:-1.1s}.network-line.l3::after{animation-delay:-2.25s}.network-line.l4::after{animation-delay:-.65s}.network-line.l5::after{animation-delay:-1.8s}
+@keyframes network-flow{from{background-position:110% 0}to{background-position:-110% 0}}
+.language-flag img[src*="iran-lion-sun-flag"]{object-fit:contain}
+@media(max-width:720px){
+  .site-header .brand{order:1}
+  .site-header .header-actions{order:2;margin-inline-start:auto;margin-left:0}
+  .site-header .menu-toggle{order:3;margin:0;margin-inline-start:10px}
+  .site-header .brand-word{color:#f5f8ff;text-shadow:0 1px 5px rgba(0,0,0,.35)}
+  .floating-header .brand-word{color:#142239!important;text-shadow:none}
+  .floating-header .brand-word span{color:#137fd8!important}
+  .floating-header .header-actions{order:2;margin:0;margin-inline-start:auto}
+  .floating-header .menu-toggle{order:3;margin:0;margin-inline-start:9px}
+  .floating-header{background:#fbfdff;border-color:rgba(33,57,88,.12);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .floating-header .language-control{background:#fff;border-color:#dce6f0;box-shadow:0 2px 8px rgba(20,45,76,.08)}
+  .floating-header .language-trigger,.floating-header .language-name{color:#20334d}
+  .floating-header .language-flag{background:#fff;border-color:#d8e1eb}
+  html[lang="fa"] .hero h1{display:grid;grid-template-columns:minmax(0,1fr) clamp(62px,21vw,86px);align-items:center;gap:10px;max-width:none;text-align:right;direction:rtl;font-size:clamp(32px,9.3vw,42px);line-height:1.48}
+  html[lang="fa"] .hero h1 .copy-mobile{min-width:0;grid-column:1;grid-row:1}
+  html[lang="fa"] .hero-logo-mobile:not([hidden]){display:block;grid-column:2;grid-row:1;width:clamp(62px,21vw,86px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:9px;background:#05070c;box-shadow:0 6px 17px rgba(0,0,0,.18)}
+  .network-line::after{animation-duration:4.8s;opacity:.62}
+}
+@media(prefers-reduced-motion:reduce){.network-line::after{animation:none;background-position:50% 0;opacity:.28}}
+
+/* New owner-supplied platform SVGs are square viewBox artwork without intrinsic dimensions. */
+.platform-card .platform-icon img{width:64px;height:64px;max-width:100%;max-height:100%;object-fit:contain;overflow:visible}
+.detail-platform-icon{width:80px;height:80px;max-width:100%;max-height:100%;object-fit:contain}
+.platform-icon img[src$="/apple.svg"],.detail-platform-icon[src$="/apple.svg"]{filter:brightness(0) invert(1)}
+@media(hover:hover) and (pointer:fine){.platform-card:hover .platform-icon img[src$="/apple.svg"]{filter:brightness(0) invert(1)}}

@@ -22,7 +22,7 @@ class LocalReferences(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
-        for key in ("href", "src"):
+        for key in ("href", "src", "data-src"):
             value = attributes.get(key, "")
             if value and not value.startswith(("#", "//", "http:", "https:", "mailto:", "data:", "javascript:")):
                 self.references.append(value)
@@ -91,14 +91,16 @@ def validate_bundle():
         if parser.language_options != {"en", "fa"} or parser.language_labels != {"English", "فارسی"}:
             fail(f"{page.relative_to(production)} must include readable English and Persian options")
         markup = page.read_text(encoding="utf-8")
-        if "iran-lion-sun.svg" not in markup or "hardvpn-official-logo.png" in markup:
-            fail(f"{page.relative_to(production)} must use the modern local Lion and Sun flag and no legacy shield logo")
+        if "iran-lion-sun-flag.svg" not in markup or "assets/img/flags/iran-lion-sun.svg" in markup:
+            fail(f"{page.relative_to(production)} must use the exact owner-supplied local Lion and Sun flag")
         for dropdown_marker in ('class="language-trigger"', 'aria-haspopup="listbox"', 'class="language-menu"', 'class="language-option"', 'viewBox="0 0 24 16"'):
             if dropdown_marker not in markup:
                 fail(f"{page.relative_to(production)} is missing accessible language dropdown markup: {dropdown_marker}")
     homepage = (production / "index.html").read_text(encoding="utf-8")
     if 'src="assets/images/hardvpn-mark.svg"' not in homepage or 'class="community-heart"' not in homepage:
         fail("homepage must use the supplied H emblem and retain the separate community heart")
+    if 'class="hero-logo-mobile"' not in homepage or 'data-src="assets/images/hardvpn-original-logo.svg"' not in homepage:
+        fail("mobile hero must defer-load the exact supplied HardVpn logo beside its headline")
     if 'class="map-center">H</div>' in homepage:
         fail("community illustration must keep its heart separate from the HardVpn H emblem")
 
@@ -118,7 +120,7 @@ def validate_bundle():
         "HardVpn Inter", "HardVpn Vazirmatn", "font-weight: 100 900", "focus-visible",
         ".language-control:focus-within", ".button:active", ".platform-card:hover",
         ".language-control.is-open .language-menu", ".language-option[aria-selected=\"true\"]",
-        ".platform-icon img", ".detail-platform-icon", ".hardvpn-mark-hero", ".community-heart",
+        ".platform-icon img", ".detail-platform-icon", ".hardvpn-mark-hero", ".hero-logo-mobile", ".community-heart", ".network-line::after", "@keyframes network-flow",
         ".copy-mobile", "@media(max-width:350px)", "prefers-reduced-motion:reduce",
         "@media(max-width:950px)", "@media(max-width:720px)", "@media(max-width:390px)",
     ):
@@ -137,12 +139,14 @@ def validate_bundle():
         if behavior not in app:
             fail(f"language dropdown behavior is missing {behavior!r}")
     platform_art = (
-        "assets/img/platform/android.svg",
-        "assets/img/platform/ios.svg",
-        "assets/img/platform/windows.svg",
-        "assets/img/platform/macos.svg",
+        "assets/images/android.svg",
+        "assets/images/windows.svg",
+        "assets/images/apple.svg",
+        "assets/images/finder.svg",
+        "assets/images/google-play.svg",
+        "assets/images/app-store.svg",
     )
-    for relative in ("assets/images/hardvpn-mark.svg", "assets/img/flags/iran-lion-sun.svg", *platform_art):
+    for relative in ("assets/images/hardvpn-mark.svg", "assets/images/hardvpn-original-logo.svg", "assets/images/iran-lion-sun-flag.svg", *platform_art):
         try:
             root = ET.parse(production / relative).getroot()
         except (ET.ParseError, OSError) as error:
@@ -152,23 +156,31 @@ def validate_bundle():
     hardvpn_mark = (production / "assets/images/hardvpn-mark.svg").read_text(encoding="utf-8")
     if 'viewBox="0 0 512 512"' not in hardvpn_mark or any(color not in hardvpn_mark for color in ("#075BFF", "#08D8F2")):
         fail("supplied HardVpn H SVG must retain its original viewbox and blue/cyan gradients")
-    iran_flag = (production / "assets/img/flags/iran-lion-sun.svg").read_text(encoding="utf-8")
-    if any(color not in iran_flag for color in ("#239f40", "#fff", "#da0000", "#c39a45")):
-        fail("Persian selector must use the local green-white-red Lion and Sun flag")
-    flag_notes = production / "assets/img/flags/ATTRIBUTION.md"
-    if not flag_notes.is_file() or "original, locally authored" not in flag_notes.read_text(encoding="utf-8"):
-        fail("Persian flag artwork provenance must document the original emblem")
+    iran_flag = (production / "assets/images/iran-lion-sun-flag.svg").read_text(encoding="utf-8")
+    if any(color not in iran_flag for color in ("#239f40", "#fff", "#da0000", "#d6a02c")):
+        fail("Persian selector must use the exact owner-supplied green-white-red Lion and Sun flag")
+    flag_notes = production / "assets/images/ATTRIBUTION.md"
+    if not flag_notes.is_file() or "exact SVG markup supplied by the project owner" not in flag_notes.read_text(encoding="utf-8"):
+        fail("Persian flag artwork provenance must identify the supplied exact SVG source")
+    logo_art = (production / "assets/images/hardvpn-original-logo.svg").read_text(encoding="utf-8")
+    if "data:image/webp;base64," not in logo_art or "width=\"1254\" height=\"1254\"" not in logo_art:
+        fail("original logo SVG must preserve the supplied artwork in its original 1:1 proportions")
     app_art = production / "assets/js/app.js"
     app_text = app_art.read_text(encoding="utf-8")
-    for mapping in ("android.svg", "ios.svg", "windows.svg", "macos.svg"):
+    for mapping in ("android.svg", "apple.svg", "windows.svg", "finder.svg"):
         if mapping not in app_text:
-            fail(f"platform detail pages do not map the local artwork {mapping}")
+            fail(f"platform detail pages do not map the supplied local artwork {mapping}")
+    for asset in ("google-play.svg", "app-store.svg"):
+        if asset not in app_text and asset not in homepage:
+            if not (production / "assets/images" / asset).is_file():
+                fail(f"missing supplied store badge SVG: {asset}")
     for copy_key in ("heroTitleMobile", "heroCopyMobile", "introTitleMobile", "downloadCopyMobile", "supportTitleMobile", "communityTitleMobile"):
         if copy_key not in app_text:
             fail(f"mobile-first bilingual copy is missing {copy_key}")
-    artwork_notes = production / "assets/img/platform/ATTRIBUTION.md"
-    if not artwork_notes.is_file() or any(marker not in artwork_notes.read_text(encoding="utf-8") for marker in ("CC0-1.0", "original vector illustrations")):
-        fail("platform artwork provenance must document licensed and original local illustrations")
+    artwork_notes = production / "assets/images/ATTRIBUTION.md"
+    artwork_text = artwork_notes.read_text(encoding="utf-8") if artwork_notes.is_file() else ""
+    if "owner-supplied SVG" not in artwork_text or "not currently displayed" not in artwork_text:
+        fail("supplied SVG artwork provenance and unused store badge status must be documented")
     for relative in platform_art:
         if not (production / relative).is_file():
             fail(f"missing local platform artwork: {relative}")
@@ -178,7 +190,9 @@ def validate_bundle():
 
     required_assets = (
         "assets/images/hardvpn-mark.svg",
-        "assets/img/flags/iran-lion-sun.svg",
+        "assets/images/hardvpn-original-logo.svg",
+        "assets/images/iran-lion-sun-flag.svg",
+        "assets/images/ATTRIBUTION.md",
         *platform_art,
         "assets/fonts/inter-latin-variable.woff2",
         "assets/fonts/vazirmatn-arabic-variable.woff2",
