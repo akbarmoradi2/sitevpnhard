@@ -51,7 +51,7 @@ Repository settings must permit GitHub Actions to deploy Pages (Settings → Pag
 
 ## Features
 
-- Responsive desktop and mobile layouts with an accessible mobile menu.
+- Responsive desktop and mobile layouts with an accessible mobile menu and scroll-triggered floating pill navigation.
 - English LTR and Persian RTL, with the chosen language saved locally.
 - Four platform information pages and bilingual privacy/terms starter pages.
 - Configurable download/payment/documentation destinations and copy-wallet controls.

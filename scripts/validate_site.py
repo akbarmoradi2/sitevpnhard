@@ -93,6 +93,13 @@ def validate_bundle():
             fail(f"missing platform page: {route}")
 
     css = (production / "assets/css/styles.css").read_text(encoding="utf-8")
+    app = (production / "assets/js/app.js").read_text(encoding="utf-8")
+    for floating_rule in (".floating-header{position:fixed", ".floating-header.is-visible", "border-radius:999px", "@media(max-width:820px)", "@media(max-width:720px)", "prefers-reduced-motion:reduce"):
+        if floating_rule not in css:
+            fail(f"floating navigation style is missing {floating_rule!r}")
+    for floating_behavior in ("createFloatingNavigation", "window.scrollY > 120", "requestAnimationFrame", "{ passive: true }", "aria-hidden", "floating.inert = !visible"):
+        if floating_behavior not in app:
+            fail(f"floating navigation behavior is missing {floating_behavior!r}")
     for style_rule in (
         "HardVpn Inter", "HardVpn Vazirmatn", "font-weight: 100 900", "focus-visible",
         ".language-control:focus-within", ".button:active", ".platform-card:hover",
