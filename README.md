@@ -39,7 +39,7 @@ The production folder can also be downloaded from GitHub using **Code → Downlo
 
 ## GitHub Pages
 
-The GitHub Actions workflow in `.github/workflows/pages.yml` deploys the `production/` folder to GitHub Pages on pushes to `main` and this project branch, and on manual workflow dispatch. The project uses relative/base-aware links and works beneath GitHub's `/sitevpnhard/` repository path.
+The GitHub Actions workflow in `.github/workflows/validate.yml` runs static-site and JavaScript checks on pull requests targeting `main` and on branch pushes. It has no Pages deployment permissions. The separate `.github/workflows/pages.yml` workflow deploys the `production/` folder **only on pushes to `main`** (normally after a pull request is merged); feature branches and pull requests never attempt deployment. The project uses relative/base-aware links and works beneath GitHub's `/sitevpnhard/` repository path.
 
 Expected URL: **https://akbarmoradi2.github.io/sitevpnhard/**
 
