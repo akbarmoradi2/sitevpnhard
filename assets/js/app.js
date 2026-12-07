@@ -47,6 +47,23 @@
       else { link.href = '#'; link.classList.add('is-placeholder'); }
     });
   }
+  function createFloatingNavigation() {
+    const original = $('.site-header');
+    if (!original) return null;
+    const floating = original.cloneNode(true);
+    floating.classList.add('floating-header');
+    floating.setAttribute('role', 'region');
+    floating.setAttribute('aria-label', 'Floating navigation');
+    floating.setAttribute('aria-hidden', 'true');
+    floating.inert = true;
+    const language = floating.querySelector('#language-select');
+    if (language) language.id = 'floating-language-select';
+    floating.querySelector('.button-outline')?.classList.add('floating-cta');
+    document.body.appendChild(floating);
+    return { original, floating };
+  }
+  const floatingNavigation = createFloatingNavigation();
+
   function renderSubpage() {
     const page = document.body.dataset.page;
     const main = $('#main-content');
@@ -70,7 +87,10 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
     localStorage.setItem('hardvpn-language', lang);
-    const select = $('#language-select'); if (select) select.value = lang;
+    $$('.language-control select').forEach(select => {
+      select.value = lang;
+      select.setAttribute('aria-label', lang === 'fa' ? 'زبان' : 'Language');
+    });
     renderSubpage();
     $$('[data-i18n]').forEach(el => {
       const value = tr(el.dataset.i18n);
@@ -88,18 +108,66 @@
     document.title = page === 'home'
       ? (lang === 'fa' ? 'هاردوی‌پی‌ان — آزادی برای اتصال' : 'HardVpn — Freedom to Connect')
       : `${titleByPage[page] || page} — HardVpn`;
-    $('.menu-toggle')?.setAttribute('aria-label', lang === 'fa' ? 'باز کردن پیمایش' : 'Open navigation');
-    $('.main-nav')?.setAttribute('aria-label', lang === 'fa' ? 'پیمایش اصلی' : 'Main navigation');
-    $('#language-select')?.setAttribute('aria-label', lang === 'fa' ? 'زبان' : 'Language');
-    $('.dialog-close')?.setAttribute('aria-label', lang === 'fa' ? 'بستن' : 'Close');
+    $$('.menu-toggle').forEach(button => button.setAttribute('aria-label', lang === 'fa' ? 'باز کردن پیمایش' : 'Open navigation'));
+    $$('.main-nav').forEach(nav => nav.setAttribute('aria-label', lang === 'fa' ? 'پیمایش اصلی' : 'Main navigation'));
+    floatingNavigation?.floating.setAttribute('aria-label', lang === 'fa' ? 'پیمایش شناور' : 'Floating navigation');
+    $$('.dialog-close').forEach(button => button.setAttribute('aria-label', lang === 'fa' ? 'بستن' : 'Close'));
   }
   let toastTimer;
   function showToast(message) { const toast = $('#toast'); if (!toast) return; toast.textContent = message; toast.classList.add('visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600); }
+  function setMenuState(header, open) {
+    const button = $('.menu-toggle', header);
+    const nav = $('.main-nav', header);
+    if (!button || !nav) return;
+    button.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('nav-open', open);
+    document.body.classList.toggle('menu-open', open);
+  }
+  function setFloatingVisibility(visible) {
+    const floating = floatingNavigation?.floating;
+    if (!floating || floating.classList.contains('is-visible') === visible) return;
+    if (!visible) {
+      const active = document.activeElement;
+      setMenuState(floating, false);
+      if (floating.contains(active)) {
+        let originalControl;
+        if (active.matches('.menu-toggle')) originalControl = $('.menu-toggle', floatingNavigation.original);
+        else if (active.matches('select')) originalControl = $('#language-select', floatingNavigation.original);
+        else if (active.classList.contains('auth-trigger')) originalControl = $('.auth-trigger', floatingNavigation.original);
+        else {
+          const route = active.closest('[data-route]')?.dataset.route;
+          if (route) originalControl = $$('[data-route]', floatingNavigation.original).find(link => link.dataset.route === route);
+        }
+        try { originalControl?.focus({ preventScroll: true }); } catch { originalControl?.focus(); }
+      }
+    }
+    floating.classList.toggle('is-visible', visible);
+    floating.setAttribute('aria-hidden', String(!visible));
+    floating.inert = !visible;
+  }
+  function initFloatingNavigation() {
+    if (!floatingNavigation) return;
+    let framePending = false;
+    const update = () => {
+      if (framePending) return;
+      framePending = true;
+      window.requestAnimationFrame(() => {
+        framePending = false;
+        setFloatingVisibility(window.scrollY > 120);
+      });
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
   function wireInteractions() {
-    $('#language-select')?.addEventListener('change', e => applyLanguage(e.target.value));
-    const menuButton = $('.menu-toggle');
-    menuButton?.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') === 'true'; menuButton.setAttribute('aria-expanded', String(!open)); $('.main-nav')?.classList.toggle('nav-open', !open); document.body.classList.toggle('menu-open', !open); });
-    $$('.main-nav a').forEach(link => link.addEventListener('click', () => { menuButton?.setAttribute('aria-expanded','false'); $('.main-nav')?.classList.remove('nav-open'); document.body.classList.remove('menu-open'); }));
+    $$('.language-control select').forEach(select => select.addEventListener('change', e => applyLanguage(e.target.value)));
+    $$('.site-header').forEach(header => {
+      $('.menu-toggle', header)?.addEventListener('click', () => {
+        const open = $('.menu-toggle', header).getAttribute('aria-expanded') !== 'true';
+        setMenuState(header, open);
+      });
+      $$('.main-nav a', header).forEach(link => link.addEventListener('click', () => setMenuState(header, false)));
+    });
     const dialog = $('#coming-dialog');
     $$('.auth-trigger').forEach(button => button.addEventListener('click', () => dialog?.showModal()));
     $('.dialog-close')?.addEventListener('click', () => dialog?.close()); $('.dialog-ok')?.addEventListener('click', () => dialog?.close());
@@ -113,6 +181,7 @@
       if (placeholder) { e.preventDefault(); showToast(tr('toastUnavailable')); }
     });
     const year = $('#year'); if (year) year.textContent = new Date().getFullYear();
+    initFloatingNavigation();
   }
   wireInteractions();
   applyLanguage(lang);
