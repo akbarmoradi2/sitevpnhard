@@ -314,3 +314,9 @@ html[dir="rtl"] .card-bottom b{transform:rotate(225deg)}
   .network-line::after{animation-duration:4.8s;opacity:.62}
 }
 @media(prefers-reduced-motion:reduce){.network-line::after{animation:none;background-position:50% 0;opacity:.28}}
+
+/* New owner-supplied platform SVGs are square viewBox artwork without intrinsic dimensions. */
+.platform-card .platform-icon img{width:64px;height:64px;max-width:100%;max-height:100%;object-fit:contain;overflow:visible}
+.detail-platform-icon{width:80px;height:80px;max-width:100%;max-height:100%;object-fit:contain}
+.platform-icon img[src$="/apple.svg"],.detail-platform-icon[src$="/apple.svg"]{filter:brightness(0) invert(1)}
+@media(hover:hover) and (pointer:fine){.platform-card:hover .platform-icon img[src$="/apple.svg"]{filter:brightness(0) invert(1)}}

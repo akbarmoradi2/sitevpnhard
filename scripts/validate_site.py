@@ -139,10 +139,12 @@ def validate_bundle():
         if behavior not in app:
             fail(f"language dropdown behavior is missing {behavior!r}")
     platform_art = (
-        "assets/img/platform/android.svg",
-        "assets/img/platform/ios.svg",
-        "assets/img/platform/windows.svg",
-        "assets/img/platform/macos.svg",
+        "assets/images/android.svg",
+        "assets/images/windows.svg",
+        "assets/images/apple.svg",
+        "assets/images/finder.svg",
+        "assets/images/google-play.svg",
+        "assets/images/app-store.svg",
     )
     for relative in ("assets/images/hardvpn-mark.svg", "assets/images/hardvpn-original-logo.svg", "assets/images/iran-lion-sun-flag.svg", *platform_art):
         try:
@@ -165,15 +167,20 @@ def validate_bundle():
         fail("original logo SVG must preserve the supplied artwork in its original 1:1 proportions")
     app_art = production / "assets/js/app.js"
     app_text = app_art.read_text(encoding="utf-8")
-    for mapping in ("android.svg", "ios.svg", "windows.svg", "macos.svg"):
+    for mapping in ("android.svg", "apple.svg", "windows.svg", "finder.svg"):
         if mapping not in app_text:
-            fail(f"platform detail pages do not map the local artwork {mapping}")
+            fail(f"platform detail pages do not map the supplied local artwork {mapping}")
+    for asset in ("google-play.svg", "app-store.svg"):
+        if asset not in app_text and asset not in homepage:
+            if not (production / "assets/images" / asset).is_file():
+                fail(f"missing supplied store badge SVG: {asset}")
     for copy_key in ("heroTitleMobile", "heroCopyMobile", "introTitleMobile", "downloadCopyMobile", "supportTitleMobile", "communityTitleMobile"):
         if copy_key not in app_text:
             fail(f"mobile-first bilingual copy is missing {copy_key}")
-    artwork_notes = production / "assets/img/platform/ATTRIBUTION.md"
-    if not artwork_notes.is_file() or any(marker not in artwork_notes.read_text(encoding="utf-8") for marker in ("CC0-1.0", "original vector illustrations")):
-        fail("platform artwork provenance must document licensed and original local illustrations")
+    artwork_notes = production / "assets/images/ATTRIBUTION.md"
+    artwork_text = artwork_notes.read_text(encoding="utf-8") if artwork_notes.is_file() else ""
+    if "owner-supplied SVG" not in artwork_text or "not currently displayed" not in artwork_text:
+        fail("supplied SVG artwork provenance and unused store badge status must be documented")
     for relative in platform_art:
         if not (production / relative).is_file():
             fail(f"missing local platform artwork: {relative}")

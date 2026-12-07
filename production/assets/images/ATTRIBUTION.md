@@ -1,4 +1,9 @@
 # Supplied artwork
 
-- `iran-lion-sun-flag.svg` is the exact SVG markup supplied by the project owner in `hardvpn-iran-lion-sun-flag-svg-source.txt`.
-- `hardvpn-original-logo.svg` preserves the supplied 1254 × 1254 logo image. The source is a detailed raster composition with opaque black background, gradients, glow, small lettering, and a globe; exact vector tracing would lose fidelity and produce a disproportionately large asset. It is therefore an SVG viewport containing a high-quality WebP copy of the supplied artwork at the original 1254 × 1254 resolution (WebP quality 80, embedded as a data URI; about 95% smaller than the source PNG). The wrapper is not claimed to be path-vectorized.
+- `iran-lion-sun-flag.svg` is the exact SVG markup supplied by the project owner; its source was copied byte-for-byte.
+- `hardvpn-original-logo.svg` uses the separately supplied HardVPN mobile logo SVG. Its duplicated `href`/`xlink:href` WebP payload and now-unused `xmlns:xlink` declaration were removed; pixel comparisons against the supplied SVG are identical at 82, 180 and 390 px. The supplied artwork itself remains an embedded WebP image, not path-traced vector artwork.
+- `android.svg`, `windows.svg`, `apple.svg`, `finder.svg`, `google-play.svg`, and `app-store.svg` are owner-supplied SVG artwork extracted from the six `.svg.txt` attachments without changing their markup. No official license or endorsement is claimed.
+
+Android, Windows, Apple and Finder-style artwork are used for their corresponding platform cards and detail pages. The supplied Google Play and App Store badge SVGs are retained locally but are **not currently displayed**: this site has no live store download destination or existing store-badge placement, and adding one would imply an unavailable release. They must only be used if an actual, verified store destination is configured.
+
+The Finder drawing is a supplied Finder-style illustration; it is recognizable but simpler than Apple's current Finder artwork. Brand marks remain the property of their respective owners.

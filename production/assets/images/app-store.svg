@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">App Store</title>
+  <defs><linearGradient id="appBlue" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#35B8FF"/><stop offset="1" stop-color="#0875E8"/></linearGradient></defs>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#appBlue)"/>
+  <g fill="none" stroke="#fff" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m22 44 17.5-30M16 44h32M25 14l17.5 30M19.5 37.5h25"/>
+  </g>
+</svg>
