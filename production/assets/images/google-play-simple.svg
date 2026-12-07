@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Google Play logo</title>
+  <desc id="desc">The simple four-colour Google Play symbol on a transparent background.</desc>
+
+  <!-- Blue left ribbon -->
+  <path fill="#00C8F8" d="M72 42c-8 7-12 18-12 32v364c0 14 4 25 12 32l203-214L72 42z"/>
+
+  <!-- Green upper ribbon -->
+  <path fill="#00D675" d="M72 42c13-12 34-13 53-2l260 149-110 67L72 42z"/>
+
+  <!-- Yellow right tip -->
+  <path fill="#FFD500" d="M385 189l66 38c27 16 27 42 0 58l-66 38-110-67 110-67z"/>
+
+  <!-- Red lower ribbon -->
+  <path fill="#F33B55" d="M72 470c13 12 34 13 53 2l260-149-110-67L72 470z"/>
+</svg>
