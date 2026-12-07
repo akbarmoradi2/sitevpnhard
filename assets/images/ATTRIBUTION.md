@@ -1,6 +1,6 @@
 # Supplied artwork
 
-- `iran-flag-a0b5b8ecf0c50467.svg` is the exact X/Twitter flag SVG supplied for the language selector; its source was copied byte-for-byte.
+- `iran-flag-tight.svg` is the exact user-supplied Lion and Sun artwork from `iran-flag-tight.svg.txt`; only surrounding empty SVG space is removed, and the artwork was copied byte-for-byte.
 - `hardvpn-original-logo.svg` uses the separately supplied HardVPN mobile logo SVG. Its duplicated `href`/`xlink:href` WebP payload and now-unused `xmlns:xlink` declaration were removed; pixel comparisons against the supplied SVG are identical at 82, 180 and 390 px. The supplied artwork itself remains an embedded WebP image, not path-traced vector artwork.
 - `hardvpn-mobile-logo.svg` is the exact SVG markup supplied earlier for the English mobile homepage hero; it is retained locally, but the current English hero uses the standalone H emblem instead.
 - `google-play-simple.svg` is the exact simple Google Play SVG supplied for the latest refinement; its artwork is unchanged and it is used in both Android card and detail views.
