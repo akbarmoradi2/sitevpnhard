@@ -288,7 +288,7 @@ html[dir="rtl"] .card-bottom b{transform:rotate(225deg)}
 /* User-supplied full artwork is requested only for the Persian phone hero. */
 .hero-logo-mobile{display:none}
 .hero-logo-mobile[hidden]{display:none!important}
-.language-flag{position:relative}.language-flag img[src*="iran-flag-tight"]{position:absolute;left:50%;top:50%;width:auto;height:100%;max-width:none;max-height:none;object-fit:contain;flex-shrink:0;transform:translate(-50%,-50%);pointer-events:none}
+.language-flag{position:relative}.language-flag img[src*="iran-flag-tight"]{position:absolute;left:50%;top:50%;width:auto;height:100%;max-width:none;max-height:none;object-fit:contain;flex-shrink:0;transform:translate(-50%,-50%) scaleX(1.0833333333333333);transform-origin:center;pointer-events:none}
 .hero-action-icon{display:block;width:16px;height:16px;flex:0 0 16px;margin-inline-end:-7px}
 .download-icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .support-heart{fill:#ed6475}
