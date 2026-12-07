@@ -6,6 +6,10 @@
   const config = window.HARDVPN_CONFIG || {};
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
+  const languageFlags = {
+    en: '<svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="6" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3" d="M12 0v16M0 8h24"/></svg>',
+    fa: '<svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#239f40" d="M0 0h24v5.34H0z"/><path fill="#fff" d="M0 5.33h24v5.34H0z"/><path fill="#da0000" d="M0 10.66h24V16H0z"/><path fill="#da0000" d="M12 6.35c-.5.75-1.34 1.05-1.34 1.65S11.5 9 12 9.65c.5-.65 1.34-1.05 1.34-1.65S12.5 7.1 12 6.35Zm-1.8-.6.5.35-.42.35.23.8-.48.18-.4-.65-.4.65-.48-.18.23-.8-.42-.35.5-.35-.05-.5.5.12.22-.38.22.38.5-.12-.05.5Zm3.6 0-.5.35.42.35-.23.8.48.18.4-.65.4.65.48-.18-.23-.8.42-.35-.5-.35.05-.5-.5.12-.22-.38-.22.38-.5-.12.05.5Z"/></svg>'
+  };
 
   const translations = {
     en: {
@@ -57,7 +61,12 @@
     floating.setAttribute('aria-hidden', 'true');
     floating.inert = true;
     const language = floating.querySelector('#language-select');
-    if (language) language.id = 'floating-language-select';
+    const languageOptions = floating.querySelector('#language-options');
+    if (language) {
+      language.id = 'floating-language-select';
+      language.setAttribute('aria-controls', 'floating-language-options');
+    }
+    if (languageOptions) languageOptions.id = 'floating-language-options';
     floating.querySelector('.button-outline')?.classList.add('floating-cta');
     document.body.appendChild(floating);
     return { original, floating };
@@ -70,7 +79,7 @@
     if (!main || page === 'home') return;
     if (['android','windows','ios','macos'].includes(page)) {
       const platform = translations[lang].platforms[page];
-      main.innerHTML = `<section class="subpage-hero"><div class="section-kicker"><span>H / 0${['android','windows','ios','macos'].indexOf(page)+1}</span><span data-i18n="detailEyebrow">${tr('detailEyebrow')}</span></div><div class="detail-icon">${({android:'◉',windows:'⊞',ios:'◌',macos:'⌘'})[page]}</div><p class="detail-status">${tr('detailStatus')}</p><h1>${tr('detailTitle').replace('{platform}', platform)}</h1><p class="detail-description">${tr('detailCopy').replaceAll('{platform}', platform)}</p><a class="button button-primary detail-download" href="#"><span>${tr('detailButton').replace('{platform}', platform)}</span><span class="arrow">↗</span></a><p class="detail-safe">${tr('detailSafe')}</p><a class="inline-link" data-route="download" href="#"><span>${tr('detailBack')}</span><span>←</span></a></section>`;
+      main.innerHTML = `<section class="subpage-hero"><div class="section-kicker"><span>H / 0${['android','windows','ios','macos'].indexOf(page)+1}</span><span data-i18n="detailEyebrow">${tr('detailEyebrow')}</span></div><div class="detail-icon"><img class="detail-platform-icon" src="${base}assets/img/platform/${page === 'ios' || page === 'macos' ? 'apple' : page}.svg" alt="${platform}" width="46" height="46"></div><p class="detail-status">${tr('detailStatus')}</p><h1>${tr('detailTitle').replace('{platform}', platform)}</h1><p class="detail-description">${tr('detailCopy').replaceAll('{platform}', platform)}</p><a class="button button-primary detail-download" href="#"><span>${tr('detailButton').replace('{platform}', platform)}</span><span class="arrow">↗</span></a><p class="detail-safe">${tr('detailSafe')}</p><a class="inline-link" data-route="download" href="#"><span>${tr('detailBack')}</span><span>←</span></a></section>`;
       const url = config.downloads && config.downloads[page];
       const button = $('.detail-download');
       if (url) { button.href = url; button.target = '_blank'; button.rel = 'noopener'; }
@@ -87,9 +96,25 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
     localStorage.setItem('hardvpn-language', lang);
-    $$('.language-control select').forEach(select => {
-      select.value = lang;
-      select.setAttribute('aria-label', lang === 'fa' ? 'زبان' : 'Language');
+    $$('.language-control').forEach(control => {
+      const trigger = $('.language-trigger', control);
+      const selectedName = $('.language-name', control);
+      const selectedFlag = $('.language-current .language-flag', control);
+      const options = $$('.language-option', control);
+      if (!trigger) return;
+      const label = lang === 'fa' ? 'زبان' : 'Language';
+      trigger.setAttribute('aria-label', label);
+      const current = options.find(option => option.dataset.language === lang);
+      if (current) {
+        if (selectedName) selectedName.textContent = lang === 'fa' ? 'فارسی' : 'English';
+        if (selectedFlag) selectedFlag.innerHTML = languageFlags[lang];
+      }
+      options.forEach(option => {
+        const selected = option.dataset.language === lang;
+        option.setAttribute('aria-selected', String(selected));
+        option.tabIndex = selected ? 0 : -1;
+      });
+      $('.language-menu', control)?.setAttribute('aria-label', label);
     });
     renderSubpage();
     $$('[data-i18n]').forEach(el => {
@@ -129,10 +154,11 @@
     if (!visible) {
       const active = document.activeElement;
       setMenuState(floating, false);
+      $$('.language-control', floating).forEach(control => closeLanguageControl(control));
       if (floating.contains(active)) {
         let originalControl;
         if (active.matches('.menu-toggle')) originalControl = $('.menu-toggle', floatingNavigation.original);
-        else if (active.matches('select')) originalControl = $('#language-select', floatingNavigation.original);
+        else if (active.closest('.language-control')) originalControl = $('.language-trigger', floatingNavigation.original);
         else if (active.classList.contains('auth-trigger')) originalControl = $('.auth-trigger', floatingNavigation.original);
         else {
           const route = active.closest('[data-route]')?.dataset.route;
@@ -159,8 +185,93 @@
     window.addEventListener('scroll', update, { passive: true });
     update();
   }
+  function closeLanguageControl(control, restoreFocus = false) {
+    if (!control) return;
+    const trigger = $('.language-trigger', control);
+    const menu = $('.language-menu', control);
+    if (!trigger || !menu) return;
+    control.classList.remove('is-open');
+    trigger.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-hidden', 'true');
+    if (restoreFocus) trigger.focus({ preventScroll: true });
+  }
+  function openLanguageControl(control, focusSelected = false) {
+    if (!control) return;
+    const trigger = $('.language-trigger', control);
+    const menu = $('.language-menu', control);
+    if (!trigger || !menu) return;
+    control.classList.add('is-open');
+    trigger.setAttribute('aria-expanded', 'true');
+    menu.setAttribute('aria-hidden', 'false');
+    if (focusSelected) ($('.language-option[aria-selected="true"]', control) || $('.language-option', control))?.focus();
+  }
   function wireInteractions() {
-    $$('.language-control select').forEach(select => select.addEventListener('change', e => applyLanguage(e.target.value)));
+    $$('.language-control').forEach(control => {
+      const trigger = $('.language-trigger', control);
+      const menu = $('.language-menu', control);
+      let closeTimer;
+      const options = $$('.language-option', control);
+      const desktopHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      trigger?.addEventListener('click', () => {
+        clearTimeout(closeTimer);
+        if (trigger.getAttribute('aria-expanded') === 'true') closeLanguageControl(control);
+        else openLanguageControl(control);
+      });
+      control.addEventListener('pointerenter', event => {
+        if (desktopHover && event.pointerType === 'mouse') {
+          clearTimeout(closeTimer);
+          openLanguageControl(control);
+        }
+      });
+      control.addEventListener('pointerleave', event => {
+        if (desktopHover && event.pointerType === 'mouse') {
+          closeTimer = setTimeout(() => {
+            if (!control.contains(document.activeElement)) closeLanguageControl(control);
+          }, 160);
+        }
+      });
+      options.forEach(option => {
+        option.addEventListener('click', () => {
+          applyLanguage(option.dataset.language);
+          closeLanguageControl(control);
+          trigger?.focus({ preventScroll: true });
+        });
+        option.addEventListener('keydown', event => {
+          const index = options.indexOf(option);
+          let nextIndex = null;
+          if (event.key === 'ArrowDown') nextIndex = (index + 1) % options.length;
+          if (event.key === 'ArrowUp') nextIndex = (index - 1 + options.length) % options.length;
+          if (event.key === 'Home') nextIndex = 0;
+          if (event.key === 'End') nextIndex = options.length - 1;
+          if (nextIndex !== null) {
+            event.preventDefault();
+            options[nextIndex].focus();
+          } else if (event.key === 'Escape') {
+            event.preventDefault();
+            closeLanguageControl(control, true);
+          } else if (event.key === 'Tab') {
+            setTimeout(() => {
+              if (!control.contains(document.activeElement)) closeLanguageControl(control);
+            }, 0);
+          }
+        });
+      });
+      trigger?.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          openLanguageControl(control, true);
+        } else if (event.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+          event.preventDefault();
+          closeLanguageControl(control, true);
+        }
+      });
+      menu?.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+    });
+    document.addEventListener('click', event => {
+      $$('.language-control.is-open').forEach(control => {
+        if (!control.contains(event.target)) closeLanguageControl(control);
+      });
+    });
     $$('.site-header').forEach(header => {
       $('.menu-toggle', header)?.addEventListener('click', () => {
         const open = $('.menu-toggle', header).getAttribute('aria-expanded') !== 'true';

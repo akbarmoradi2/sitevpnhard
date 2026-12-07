@@ -27,16 +27,17 @@ class LocalReferences(HTMLParser):
                 self.references.append(value)
         if tag == "img" and "hardvpn-official-logo" in attributes.get("src", ""):
             self.logo_count += 1
-        if tag == "option" and attributes.get("value") in {"en", "fa"}:
-            self.language_options.add(attributes["value"])
-            self.current_option = attributes["value"]
+        language = attributes.get("data-language")
+        if tag == "button" and language in {"en", "fa"}:
+            self.language_options.add(language)
+            self.current_option = language
 
     def handle_data(self, data):
-        if self.current_option and data.strip():
+        if self.current_option and data.strip() in {"English", "فارسی"}:
             self.language_labels.add(data.strip())
 
     def handle_endtag(self, tag):
-        if tag == "option":
+        if tag == "button" and self.current_option:
             self.current_option = None
 
 
@@ -87,6 +88,10 @@ def validate_bundle():
             fail(f"{page.relative_to(production)} must use the supplied logo in header and footer")
         if parser.language_options != {"en", "fa"} or parser.language_labels != {"English", "فارسی"}:
             fail(f"{page.relative_to(production)} must include readable English and Persian options")
+        markup = page.read_text(encoding="utf-8")
+        for dropdown_marker in ('class="language-trigger"', 'aria-haspopup="listbox"', 'class="language-menu"', 'class="language-option"', 'viewBox="0 0 24 16"'):
+            if dropdown_marker not in markup:
+                fail(f"{page.relative_to(production)} is missing accessible language dropdown markup: {dropdown_marker}")
 
     for route in ROUTES:
         if not (production / "download" / route / "index.html").is_file():
@@ -103,6 +108,8 @@ def validate_bundle():
     for style_rule in (
         "HardVpn Inter", "HardVpn Vazirmatn", "font-weight: 100 900", "focus-visible",
         ".language-control:focus-within", ".button:active", ".platform-card:hover",
+        ".language-control.is-open .language-menu", ".language-option[aria-selected=\"true\"]",
+        ".platform-icon img", ".detail-platform-icon", "prefers-reduced-motion:reduce",
         "@media(max-width:950px)", "@media(max-width:720px)", "@media(max-width:390px)",
     ):
         if style_rule not in css:
@@ -112,8 +119,26 @@ def validate_bundle():
             continue
         resolve_reference(production / "assets/css/styles.css", match, production)
 
+    for behavior in (
+        "openLanguageControl", "closeLanguageControl", "ArrowDown", "ArrowUp",
+        "event.key === 'Escape'", "matchMedia('(hover: hover) and (pointer: fine)')",
+        "dataset.language", "hardvpn-language",
+    ):
+        if behavior not in app:
+            fail(f"language dropdown behavior is missing {behavior!r}")
+    for icon in ("android", "windows", "apple"):
+        icon_file = production / f"assets/img/platform/{icon}.svg"
+        if not icon_file.is_file() or "<svg" not in icon_file.read_text(encoding="utf-8"):
+            fail(f"missing local SVG platform icon: {icon}")
+    for glyph in ("◉", "⊞", "◌", "⌘"):
+        if glyph in (production / "index.html").read_text(encoding="utf-8"):
+            fail(f"generic platform glyph remains in the download cards: {glyph}")
+
     required_assets = (
         "assets/img/hardvpn-official-logo.png",
+        "assets/img/platform/android.svg",
+        "assets/img/platform/windows.svg",
+        "assets/img/platform/apple.svg",
         "assets/fonts/inter-latin-variable.woff2",
         "assets/fonts/vazirmatn-arabic-variable.woff2",
         "assets/fonts/Inter-OFL.txt",
