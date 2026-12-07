@@ -17,7 +17,7 @@
       communityKicker:'COMMUNITY NETWORK', communityTitle:'Bring your server.<br><em>Expand the network.</em>', communityCopy:'Have a VPS and want to contribute? We welcome server owners interested in supporting a community-powered network. Contributions are voluntary, coordinated, and guided by documentation — no automated provisioning or unsafe install scripts.', contribute:'Contribute a server', readDocs:'Read contribution notes', docsPlaceholder:'Documentation link placeholder — setup guidance is not published yet.',
       footerTag:'Freedom to connect, built together.', footerExplore:'EXPLORE', footerInfo:'INFORMATION', privacy:'Privacy Policy', terms:'Terms of Service', footerNote:'Independent by nature.<br>Open by intention.', copyright:'All rights reserved.', footerDomain:'hardvpn.net · A community project', comingKicker:'ON THE WAY', comingTitle:'Coming soon.', comingCopy:'Accounts are not available yet. HardVpn is currently focused on building the project in the open.', gotIt:'Got it',
       detailEyebrow:'PLATFORM DOWNLOAD', detailBack:'Back to all platforms', detailTitle:'HardVpn for {platform}', detailCopy:'The official {platform} download destination is not available yet. Check back here for a verified release and installation guidance.', detailStatus:'COMING SOON', detailButton:'Download for {platform}', detailUnavailable:'Official download link not configured yet.', detailSafe:'For your safety, only download HardVpn from links published on hardvpn.net.', pagePrivacy:'Privacy Policy', pageTerms:'Terms of Service', legalIntro:'This page is a starter policy for this community project and should be reviewed before the service launches.', legalHeadingOne:'What this website does', legalTextOne:'This static website provides project information and links. It does not create accounts, process payments, or operate a VPN service. Placeholder links and wallet addresses are not active.', legalHeadingTwo:'Data and privacy', legalTextTwo:'The website stores your language choice in your browser’s local storage. No analytics, tracking scripts, or external fonts are included in this static build. Your hosting provider may maintain standard server logs.', legalHeadingThree:'Contact and updates', legalTextThree:'Policies will be updated when project services are introduced. Do not send sensitive information through this informational website.', legalTermsOne:'Use of this website', legalTermsTextOne:'This website is informational. Any future software or network access will be subject to separate terms, documentation, and applicable law.', legalTermsTwo:'No service commitment', legalTermsTextTwo:'Downloads, payments, accounts, and community-server contribution processes are not active. Do not rely on placeholder links or send funds to placeholder addresses.', legalTermsThree:'Responsible participation', legalTermsTextThree:'Community participation must be voluntary, lawful, and follow published safety guidance. This site does not authorize access to systems you do not own or administer.', backHome:'Return to HardVpn', copied:'Copied to clipboard.', copyFailed:'Could not copy automatically. Please select and copy the address.', toastUnavailable:'This destination is not configured yet.',
-      platforms: { android:'Android', windows:'Windows', ios:'iOS', macos:'macOS' }
+      mobileType:'MOBILE', desktopType:'DESKTOP', mapCaption:'COMMUNITY / EVERYWHERE', platforms: { android:'Android', windows:'Windows', ios:'iOS', macos:'macOS' }
     },
     fa: {
       navHome:'خانه', navDownload:'دریافت', navSupport:'حمایت از ما', navCommunity:'شبکهٔ همگانی', languageLabel:'زبان', signIn:'ورود', signUp:'ثبت‌نام',
@@ -28,7 +28,7 @@
       communityKicker:'شبکهٔ همگانی', communityTitle:'سرور خود را بیاورید.<br><em>شبکه را گسترش دهید.</em>', communityCopy:'سرور مجازی دارید و مایل به همکاری هستید؟ از مدیران سرور که می‌خواهند از شبکه‌ای جامعه‌محور پشتیبانی کنند استقبال می‌کنیم. همکاری داوطلبانه و هماهنگ‌شده و بر پایهٔ مستندات خواهد بود؛ هیچ راه‌اندازی خودکار یا اسکریپت ناامن ریشه‌ای ارائه نمی‌شود.', contribute:'مشارکت با سرور', readDocs:'خواندن راهنمای مشارکت', docsPlaceholder:'پیوند مستندات نمونه است؛ راهنمای راه‌اندازی هنوز منتشر نشده است.',
       footerTag:'آزادی اتصال، با همکاری یکدیگر.', footerExplore:'کاوش', footerInfo:'اطلاعات', privacy:'سیاست حریم خصوصی', terms:'شرایط استفاده', footerNote:'مستقل در ذات؛<br>آزاد در هدف.', copyright:'تمامی حقوق محفوظ است.', footerDomain:'hardvpn.net · پروژه‌ای جامعه‌محور', comingKicker:'به‌زودی', comingTitle:'به‌زودی.', comingCopy:'حساب کاربری هنوز فعال نیست. تمرکز هاردوی‌پی‌ان اکنون بر ساخت شفاف پروژه است.', gotIt:'متوجه شدم',
       detailEyebrow:'دریافت برای سکو', detailBack:'بازگشت به همهٔ سکوها', detailTitle:'هاردوی‌پی‌ان برای {platform}', detailCopy:'نشانی رسمی دریافت برای {platform} هنوز آماده نیست. برای دریافت نسخهٔ تأییدشده و راهنمای نصب دوباره مراجعه کنید.', detailStatus:'به‌زودی', detailButton:'دریافت برای {platform}', detailUnavailable:'پیوند رسمی دریافت هنوز تنظیم نشده است.', detailSafe:'برای امنیت خود، هاردوی‌پی‌ان را فقط از پیوندهای منتشرشده در hardvpn.net دریافت کنید.', pagePrivacy:'سیاست حریم خصوصی', pageTerms:'شرایط استفاده', legalIntro:'این صفحه پیش‌نویس اولیه‌ای برای پروژهٔ جامعه‌محور است و پیش از آغاز خدمات باید بازبینی شود.', legalHeadingOne:'این وب‌سایت چه می‌کند؟', legalTextOne:'این وب‌سایت ایستا اطلاعات پروژه و پیوندها را ارائه می‌کند. حساب کاربری نمی‌سازد، پرداخت پردازش نمی‌کند و سرویس وی‌پی‌ان اجرا نمی‌کند. پیوندها و نشانی‌های کیف پول نمونه و غیرفعال هستند.', legalHeadingTwo:'داده‌ها و حریم خصوصی', legalTextTwo:'زبان انتخابی شما در حافظهٔ محلی مرورگر ذخیره می‌شود. در این نسخهٔ ایستا ابزار تحلیل، ردیابی یا قلم بیرونی وجود ندارد. شرکت میزبانی ممکن است گزارش‌های استاندارد سرور را نگه دارد.', legalHeadingThree:'تماس و به‌روزرسانی', legalTextThree:'با معرفی خدمات پروژه، سیاست‌ها به‌روزرسانی می‌شوند. اطلاعات حساس را از طریق این وب‌سایت اطلاع‌رسانی ارسال نکنید.', legalTermsOne:'استفاده از وب‌سایت', legalTermsTextOne:'این وب‌سایت اطلاع‌رسانی است. هر نرم‌افزار یا دسترسی شبکه‌ای آینده تابع شرایط، مستندات و قوانین مربوط خواهد بود.', legalTermsTwo:'نبود تعهد ارائهٔ خدمات', legalTermsTextTwo:'دریافت فایل، پرداخت، حساب کاربری و روند مشارکت سرور هنوز فعال نیستند. به پیوندهای نمونه اعتماد نکنید و به نشانی‌های نمونه پول ارسال نکنید.', legalTermsThree:'مشارکت مسئولانه', legalTermsTextThree:'مشارکت جامعه باید داوطلبانه و قانونی باشد و از راهنمای ایمنی منتشرشده پیروی کند. این وب‌سایت مجوز دسترسی به سامانه‌هایی که مالک یا مدیرشان نیستید صادر نمی‌کند.', backHome:'بازگشت به هاردوی‌پی‌ان', copied:'در حافظه رونوشت شد.', copyFailed:'رونوشت خودکار ممکن نشد؛ لطفاً نشانی را انتخاب و رونوشت کنید.', toastUnavailable:'این مقصد هنوز تنظیم نشده است.',
-      platforms: { android:'اندروید', windows:'ویندوز', ios:'آی‌اواس', macos:'مک‌اواس' }
+      mobileType:'موبایل', desktopType:'رایانه', mapCaption:'جامعه / در همه‌جا', platforms: { android:'اندروید', windows:'ویندوز', ios:'آی‌اواس', macos:'مک‌اواس' }
     }
   };
   const getLang = () => localStorage.getItem('hardvpn-language') === 'fa' ? 'fa' : 'en';
@@ -81,8 +81,17 @@
       const wallet = config.wallets && config.wallets[el.dataset.wallet];
       if (wallet) el.textContent = wallet;
     });
-    const title = document.body.dataset.page;
-    document.title = title === 'home' ? (lang === 'fa' ? 'هاردوی‌پی‌ان — آزادی برای اتصال' : 'HardVpn — Freedom to Connect') : `${title[0].toUpperCase()+title.slice(1)} — HardVpn`;
+    const page = document.body.dataset.page;
+    const titleByPage = lang === 'fa'
+      ? { android:'اندروید', windows:'ویندوز', ios:'آی‌اواس', macos:'مک‌اواس', privacy:'حریم خصوصی', terms:'شرایط استفاده' }
+      : { android:'Android', windows:'Windows', ios:'iOS', macos:'macOS', privacy:'Privacy', terms:'Terms' };
+    document.title = page === 'home'
+      ? (lang === 'fa' ? 'هاردوی‌پی‌ان — آزادی برای اتصال' : 'HardVpn — Freedom to Connect')
+      : `${titleByPage[page] || page} — HardVpn`;
+    $('.menu-toggle')?.setAttribute('aria-label', lang === 'fa' ? 'باز کردن پیمایش' : 'Open navigation');
+    $('.main-nav')?.setAttribute('aria-label', lang === 'fa' ? 'پیمایش اصلی' : 'Main navigation');
+    $('#language-select')?.setAttribute('aria-label', lang === 'fa' ? 'زبان' : 'Language');
+    $('.dialog-close')?.setAttribute('aria-label', lang === 'fa' ? 'بستن' : 'Close');
   }
   let toastTimer;
   function showToast(message) { const toast = $('#toast'); if (!toast) return; toast.textContent = message; toast.classList.add('visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600); }
@@ -99,7 +108,10 @@
       const value = config.wallets?.[button.dataset.copy] || $('[data-wallet="'+button.dataset.copy+'"]')?.textContent || '';
       try { await navigator.clipboard.writeText(value); showToast(tr('copied')); } catch { showToast(tr('copyFailed')); }
     }));
-    $$('.is-placeholder').forEach(link => link.addEventListener('click', e => { e.preventDefault(); showToast(tr('toastUnavailable')); }));
+    document.addEventListener('click', e => {
+      const placeholder = e.target.closest('.is-placeholder');
+      if (placeholder) { e.preventDefault(); showToast(tr('toastUnavailable')); }
+    });
     const year = $('#year'); if (year) year.textContent = new Date().getFullYear();
   }
   wireInteractions();
