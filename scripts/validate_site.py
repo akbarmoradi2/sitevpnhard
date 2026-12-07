@@ -226,7 +226,7 @@ def validate_workflows():
     validate = (ROOT / ".github/workflows/validate.yml").read_text(encoding="utf-8")
     required_deploy = (
         "push:", "- main", "name: github-pages", "contents: read",
-        "pages: write", "id-token: write", "path: production", "actions/deploy-pages@v4",
+        "pages: write", "id-token: write", "path: production", "name: github-pages", "needs: build", "artifact_name: github-pages", "actions/deploy-pages@v5",
     )
     for marker in required_deploy:
         if marker not in deploy:
